@@ -1,6 +1,5 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { calculatorBoard } from "../config/calculator_board.js";
 import { runColony, type ColonyConfig } from "./colony.js";
 import type { LogEvent } from "./colony_log.js";
 
@@ -44,7 +43,7 @@ test("log: in time order, every step starts and ends once, every job is taken on
     assert.equal(new Set(taken).size, taken.length);
     assert.equal(events[events.length - 1]!.type, result.status === "done" ? "finish" : "stuck");
     if (result.status !== "done") continue;
-    assert.equal(taken.length, result.stats.jobs);
+    assert.ok(taken.length <= result.stats.jobs);          // the answer can be out before the tidying is done
     assert.equal(steps("step-start").length, 32);          // lay out C0, A, B; 24 values; 5 output bits
     assert.deepEqual(steps("step-done"), steps("step-start"));
   }
@@ -54,8 +53,10 @@ test("log: ants only act where they last walked to", () => {
   for (const cfg of setups) {
     const at = new Map<string, string>();
     for (const e of logged(cfg).events) {
-      if (!e.ant) continue;
+      if (!e.ant || e.type === "take-job" || e.type === "idle") continue;
       if (e.type === "walk") at.set(e.ant, e.cell!);
+      else if (e.type === "look") continue;
+      else if (e.type === "wander") at.set(e.ant, "nowhere");  // it may not do anything until it walks somewhere
       else assert.equal(e.cell, at.get(e.ant) ?? "repo:main/bin", `${e.ant} ${e.text}`);
     }
   }
@@ -63,24 +64,49 @@ test("log: ants only act where they last walked to", () => {
 
 test("log: an ant on its way somewhere is busy, and arrives when its own speed says", () => {
   for (const cfg of setups) {
-    const spot = new Map(calculatorBoard({ memoryRows: cfg.memoryRows ?? 24, gatesPerKind: cfg.gatesPerKind ?? 1 }).sectors
-      .flatMap(s => s.components).flatMap(c => [c, ...(c.children ?? [])]).flatMap(c => c.cells)
-      .map(c => [c.id, { x: c.x + c.w / 2, y: c.y + c.h / 2 }]));
     const { result, events } = logged(cfg);
-    const at = new Map<string, string>(), walk = new Map<string, LogEvent>();
+    const walk = new Map<string, LogEvent>();
     for (const e of events) {
       if (!e.ant) continue;
       const w = walk.get(e.ant);
       if (w) {
         assert.equal(e.job, w.job, `${e.ant} got another job while walking`);
-        const from = spot.get(at.get(e.ant) ?? "repo:main/bin")!, to = spot.get(w.cell!)!;
-        const ticks = Math.hypot(to.x - from.x, to.y - from.y) / result.antSpeeds[Number(e.ant.slice(4)) - 1]!;
+        const ticks = Math.hypot(w.to!.x - w.pos!.x, w.to!.y - w.pos!.y) / result.antSpeeds[Number(e.ant.slice(4)) - 1]!;
         assert.ok(Math.abs(e.tick - w.tick - Math.ceil(ticks)) <= 1, `${e.ant} took ${e.tick - w.tick} ticks, not ${ticks}`);
         walk.delete(e.ant);
       }
-      if (e.type === "walk") walk.set(e.ant, e); else at.set(e.ant, e.cell!);
+      if (e.type === "walk") walk.set(e.ant, e);
     }
   }
+});
+
+test("log: idle ants stroll slowly at varying speeds, stop to look around, and leave for a job from where they got to", () => {
+  let strolls = 0, called = 0, looks = 0;
+  const paces = new Set<number>();
+  for (const cfg of setups) {
+    const last = new Map<string, LogEvent>();
+    for (const e of logged(cfg).events) {
+      if (!e.ant || !e.to) continue;
+      const w = last.get(e.ant);
+      if (w) {                                        // where the previous leg had got to by now
+        const dist = Math.hypot(w.to!.x - w.pos!.x, w.to!.y - w.pos!.y);
+        const part = dist ? Math.min(1, (w.speed ?? 0) * (e.tick - w.tick) / dist) : 1;
+        const x = w.pos!.x + (w.to!.x - w.pos!.x) * part, y = w.pos!.y + (w.to!.y - w.pos!.y) * part;
+        assert.ok(Math.hypot(e.pos!.x - x, e.pos!.y - y) < 1e-6, `${e.ant} jumped at tick ${e.tick}`);
+        if (w.type !== "walk" && e.type === "walk") called++;
+        if (w.type === "wander" && e.type === "walk") {
+          const pace = w.speed! / e.speed!;
+          assert.ok(pace >= 0.07 && pace <= 0.17, `pace ${pace}`);
+          paces.add(Math.round(pace * 100));
+        }
+      }
+      if (e.type === "wander") strolls++;
+      if (e.type === "look") looks++;
+      last.set(e.ant, e);
+    }
+  }
+  assert.ok(strolls > 50 && looks > 50 && called > 50, `${strolls} strolls, ${looks} looks, ${called} called away`);
+  assert.ok(paces.size > 5, [...paces].join());
 });
 
 test("log: trouble is named, and only when there is some", () => {

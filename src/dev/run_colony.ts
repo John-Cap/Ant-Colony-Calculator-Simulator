@@ -1,6 +1,8 @@
 // Headless colony runner.
 //   node dist/dev/run_colony.js <A> <B> [C0] [--ants N] [--grains N] [--rows N] [--gates N]
 //                               [--seed N] [--compare N]   N colonies with different ant speeds
+//                               [--risk PERCENT]   chance that an ant dies per 1000 ticks
+//                               [--kill ANT@TICK]  a certain death; may be repeated
 //                               [--no-cleanup] [--when-out error|carry-on] [--log steps|all] [--log-file FILE]
 //   node dist/dev/run_colony.js --sweep       comparison table for a range of colonies
 import { writeFileSync } from "node:fs";
@@ -30,6 +32,7 @@ function describe(cfg: ColonyConfig, r: ColonyResult) {
     peakGrains: r.stats.peakGrainsOut,
     peakRows: r.stats.peakRows,
     rowWait: r.stats.waitedForRow,
+    died: r.stats.antsDied,
     missed: r.stats.pebblesMissed,
     overwritten: r.stats.rowsOverwritten,
   };
@@ -70,13 +73,18 @@ function sweep() {
 
 function single(args: string[]) {
   const nums: number[] = [];
-  const opts: Partial<Record<(typeof FLAGS)[keyof typeof FLAGS], number>> & { whenOut?: WhenOut; cleanup?: boolean } = {};
+  const opts: Partial<Record<(typeof FLAGS)[keyof typeof FLAGS], number>> & { whenOut?: WhenOut; cleanup?: boolean; deathRisk?: number } = {};
+  const kills: Array<{ ant: number; tick: number }> = [];
   let compare: number | undefined, detail: string | undefined, logFile: string | undefined;
   for (let i = 0; i < args.length; i++) {
     const flag = FLAGS[args[i] as keyof typeof FLAGS];
     if (flag) opts[flag] = Number(args[++i]);
     else if (args[i] === "--when-out") opts.whenOut = args[++i] as WhenOut;    // checked by runColony
-    else if (args[i] === "--no-cleanup") opts.cleanup = false;
+    else if (args[i] === "--risk") opts.deathRisk = Number(args[++i]) / 100;
+    else if (args[i] === "--kill") {
+      const [ant, tick] = (args[++i] ?? "").split("@").map(Number);
+      kills.push({ ant: ant ?? NaN, tick: tick ?? NaN });
+    } else if (args[i] === "--no-cleanup") opts.cleanup = false;
     else if (args[i] === "--compare") compare = Number(args[++i]);
     else if (args[i] === "--log") detail = args[++i] ?? "";
     else if (args[i] === "--log-file") logFile = args[++i] ?? "";
@@ -84,9 +92,9 @@ function single(args: string[]) {
   }
   const [a, b, c0 = 0] = nums;
   if (a === undefined || b === undefined || nums.length > 3) {
-    throw new RangeError("usage: run_colony <A> <B> [C0] [--ants N] [--grains N] [--rows N] [--gates N] [--seed N] [--compare N] [--no-cleanup] [--when-out error|carry-on] [--log steps|all] [--log-file FILE]  |  --sweep");
+    throw new RangeError("usage: run_colony <A> <B> [C0] [--ants N] [--grains N] [--rows N] [--gates N] [--seed N] [--compare N] [--risk PERCENT] [--kill ANT@TICK] [--no-cleanup] [--when-out error|carry-on] [--log steps|all] [--log-file FILE]  |  --sweep");
   }
-  const cfg: ColonyConfig = { a, b, c0: c0 as Bit, ...opts };
+  const cfg: ColonyConfig = { a, b, c0: c0 as Bit, kills, ...opts };
   if (compare !== undefined) {
     console.log(`${a} + ${b}, same supplies, ${compare} colonies with different ant speeds:`);
     console.table(compareColonies(cfg, compare).map(({ kind, sum, count, seeds, ticks }) =>

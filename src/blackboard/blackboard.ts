@@ -1,4 +1,3 @@
-import { EventEmitter } from 'node:events';
 import {
     AntFact, Bit, CellOccFact, Fact, FactEvent, Id, KnownPrefixFact,
     KnownVarFact, RowAllocatedFact, RowKey, RowState, RowStateFact, Span,
@@ -16,7 +15,7 @@ const keyRowKey = (rk: RowKey) =>
 
 // The store keeps fast maps for common lookups
 export class Blackboard {
-    private ee = new EventEmitter();
+    private listeners = new Set<(ev: FactEvent) => void>();
 
     // Value knowledge
     private knownVar = new Map<Key, Bit>();                 // P:2 -> 1
@@ -33,9 +32,9 @@ export class Blackboard {
     private ants = new Map<Id, AntFact>();
 
     // --------------------- Events ---------------------
-    on(listener: (ev: FactEvent) => void) { this.ee.on('ev', listener); }
-    off(listener: (ev: FactEvent) => void) { this.ee.off('ev', listener); }
-    private emit(ev: FactEvent) { this.ee.emit('ev', ev); }
+    on(listener: (ev: FactEvent) => void) { this.listeners.add(listener); }
+    off(listener: (ev: FactEvent) => void) { this.listeners.delete(listener); }
+    private emit(ev: FactEvent) { for (const l of this.listeners) l(ev); }
 
     // --------------------- Writes ---------------------
     setKnownVar(v: VarKind, index: number, value: Bit) {

@@ -9,5 +9,7 @@ export class JobBoard<J = Job> {
   private q: J[] = [];
   enqueue(j: J) { this.q.push(j); }
   take(): J | undefined { return this.q.shift(); }
+  /** Return an unfinished job; it goes first, since it was taken first. */
+  putBack(j: J) { this.q.unshift(j); }
   get length() { return this.q.length; }
 }
