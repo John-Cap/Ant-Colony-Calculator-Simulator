@@ -1,0 +1,7 @@
+.git
+.vscode
+node_modules
+dist
+design
+run.txt
+ant-colony-calculator.tar.gz

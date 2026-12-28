@@ -759,7 +759,7 @@ export class Colony {
     cell.occupancy++;
     delete ant.carrying;
     this.logAnt(w, "drop", cell === this.pile
-      ? `puts the pebble back on the store (${cell.occupancy} there)`
+      ? `puts the pebble back in the store (${cell.occupancy} there)`
       : `puts the pebble in ${cellName(cell.id)}`);
 
     // A straggler from an earlier value, dropped in a row that has been given up since.

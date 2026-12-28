@@ -15,11 +15,10 @@
   form input { width:76px; }
   button { cursor:pointer; } button.main { background:var(--blue); border-color:var(--blue); color:#fff; }
   :focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
-  #scrub { flex:1; min-width:160px; padding:0; }
-  #tick { min-width:120px; font-variant-numeric:tabular-nums; }
 main { padding-top:16px !important; }
   #calc { border-color:var(--blue); display:grid; gap:8px; }
-  #display { display:block; padding:8px 10px; min-height:47px; text-align:right; font-size:24px; font-variant-numeric:tabular-nums; background:var(--cell); border:1px solid var(--line); }
+  #top { display:grid; grid-template-columns:88px minmax(0,1fr); gap:10px; } #top img { display:block; }
+  #display { display:flex; align-items:center; justify-content:flex-end; padding:8px 10px; text-align:right; font-size:24px; font-variant-numeric:tabular-nums; background:var(--cell); border:1px solid var(--line); }
   #keys { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
   #keys button { padding:9px 0; font-size:17px; } #keys button:disabled { color:#9aa8af; background:var(--cell); cursor:default; }
   #keys .eq { background:var(--blue); border-color:var(--blue); color:#fff; } #keys .zero { grid-column:span 2; }
@@ -59,6 +58,19 @@ main { padding-top:16px !important; }
   #ants .pace { font-size:12px; color:var(--muted); text-align:right; }
   #ants small { display:block; color:var(--muted); } #ants small.trouble { color:var(--bad); }
   #steps { font-size:12px; min-height:36px; } #log { font-size:12px; margin:0; padding:0; list-style:none; height:150px; overflow:hidden; } #log .bad { color:var(--bad); }
+  .ask { width:20px; height:20px; padding:0; border-radius:50%; font-size:12px; font-weight:600; line-height:1; color:var(--blue); border-color:var(--blue); }
+  #stage .ask { z-index:4; } #stage .ant { pointer-events:none; }
+  #how { margin-left:auto; padding:8px 18px; font-size:17px; }
+  dialog { width:min(680px, calc(100vw - 32px)); max-height:calc(100vh - 48px); padding:0; border:1.5px solid var(--blue); color:var(--ink); overflow:auto; }
+  #topic { width:min(560px, calc(100vw - 32px)); }
+  dialog::backdrop { background:rgb(22 50 63 / .45); }
+  dialog header { position:sticky; top:0; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:14px 20px 10px; background:#fff; border-bottom:1px solid var(--line); }
+  dialog h1 { margin:0; font-size:20px; } .help { padding:6px 20px 20px; font-size:15px; line-height:1.5; }
+  .help h2 { margin:20px 0 6px; font-size:16px; } .help p { margin:8px 0; } .help li { margin:4px 0; } .help ul, .help ol { margin:8px 0; padding-left:22px; }
+  .help table { border-collapse:collapse; margin:10px 0; } .help th, .help td { padding:4px 12px; border:1px solid var(--line); text-align:left; font-variant-numeric:tabular-nums; }
+  .help th { background:var(--blue); color:#fff; font-weight:600; font-size:13px; } .help .pebble { color:var(--blue); font-size:17px; line-height:1; text-align:center; }
+  .parts { display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:8px; margin-top:8px; }
+  .parts button { text-align:left; padding:8px 10px; } .parts small { display:block; color:var(--muted); }
   @media (max-width:1250px) { main { grid-template-columns:minmax(0,1fr); } }
 </style>
 </head>
@@ -81,36 +93,36 @@ main { padding-top:16px !important; }
   <label>Risk of dying (%)<input name="deathRisk" type="number" min="0" max="99" value="0" required title="Chance that an ant dies within any 1000 ticks"></label>
   <label>Colony no.<input name="seed" type="number" min="0" value="1" required title="Each colony has its own mix of slightly faster and slower ants"></label>
   <button>New colony</button>
+  <button id="how" type="button">How does this work?</button>
 </form>
 <div class="bar">
   <button id="play" type="button">Play</button>
-  <button id="back" type="button">Step back</button>
-  <button id="next" type="button">Step forward</button>
   <label style="display:flex;gap:6px;align-items:center">Speed<select id="speed"><option value="8">slow</option><option value="25" selected>normal</option><option value="75">fast</option><option value="250">faster</option><option value="800">fastest</option></select></label>
-  <input id="scrub" type="range" min="0" value="0" aria-label="Position in the run">
-  <span id="tick"></span>
-  <button id="now" type="button" hidden>Back to now</button>
 </div>
 <main>
   <div id="left"><div id="board"><div id="stage"></div></div><section id="compare"></section></div>
   <aside>
     <section id="calc" aria-label="Calculator">
-      <output id="display">0</output>
+      <h2>Calculator <button class="ask" type="button" data-topic="calculator">?</button></h2>
+      <div id="top"><img src="/ants-inside.png" alt="Ants Inside" width="88" height="88"><output id="display">0</output></div>
       <div id="keys"></div>
       <p id="verdict" role="status"></p>
       <p id="busy"></p>
       <button id="try" type="button">Compare 100 colonies with this sum</button>
     </section>
-    <section><h2>Ants: currently doing</h2><ul id="ants"></ul></section>
-    <section><h2>Steps in progress</h2><div id="steps"></div></section>
+    <section><h2>Ants: currently doing <button class="ask" type="button" data-topic="ants">?</button></h2><ul id="ants"></ul></section>
+    <section><h2>Steps in progress <button class="ask" type="button" data-topic="jobs">?</button></h2><div id="steps"></div></section>
     <section><h2>Latest events</h2><ul id="log"></ul></section>
   </aside>
 </main>
+<dialog id="about" aria-labelledby="about-title"><header><h1 id="about-title">How does this work?</h1><button type="button" class="close">Close</button></header><div class="help"></div></dialog>
+<dialog id="topic" aria-labelledby="topic-title"><header><h1 id="topic-title"></h1><button type="button" class="close">Close</button></header><div class="help"></div></dialog>
 <script type="module">
 import { calculatorBoard } from "/lib/config/calculator_board.js";
 import { Colony } from "/lib/sim/colony.js";
 import { judge } from "/lib/sim/verdict.js";
 import { Calculator } from "/lib/ui/calculator.js";
+import { overview, TOPICS } from "/lib/ui/help.js";
 
 const $ = id => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
@@ -119,17 +131,16 @@ const UNSEEN = new Set(["walk", "idle", "wander", "look"]);     // not worth a l
 const IDLE = new Set(["idle", "wander", "look"]);
 const PILE = "repo:main/bin";
 
-// The colony lives here in the page. `colony.tick` is now; `tick` is the moment on screen, which is
-// earlier while you look back. The picture is always drawn from the event log.
+// The colony lives here in the page. `colony.tick` counts whole ticks; `tick` is the moment on screen,
+// at most one tick behind, so ants move smoothly. The picture is drawn from the colony's events only.
 let settings, board, colony, calc;
-let events = [];         // since `baseTick`
-let base, baseTick = 0;  // the picture before the first of `events`
-let state = null;        // the picture after the first `done` events
-let done = 0, tick = 0, playing = false, last = 0;
+let events = [];         // not on screen yet
+let state = null;        // the picture
+let tick = 0, playing = false, last = 0;
 let floorEls = [];
 let cellEls, spots, antEls, listEls, gateEls, rowEls, sumEls, pileText, decimal;
 
-// ---------- The picture: a pure replay of the event log ----------
+// ---------- The picture, kept up to date from the events ----------
 function freshState() {
   return { cells: new Map([[PILE, settings.grains]]), open: new Set(), gates: new Map(), recent: [], sum: null, answer: null,
     ants: Array.from({ length: settings.ants }, () => ({ from: spots.get(PILE), to: null, since: 0, speed: 0, facing: 0, turnedFrom: 0, turnedAt: -99, job: "", doing: "", carrying: false, idle: true, trouble: false, dead: false, stopped: Infinity })) };
@@ -172,29 +183,22 @@ function apply(e) {
 /** Where an ant looks at moment `t`; an idle one takes 6 ticks to turn. */
 const facingAt = (ant, t) => ant.turnedFrom + (ant.facing - ant.turnedFrom) * Math.min(1, (t - ant.turnedAt) / 6);
 const outputs = () => [0, 1, 2, 3, 4].reduce((s, i) => s + n(`output/${i}`) * 2 ** i, 0);
-/** Show the moment `to`, which can't be later than now. */
-function seek(to) {
-  tick = Math.max(baseTick, Math.min(to, colony.tick));
-  const back = !state || (done && events[done - 1].tick > tick);
-  if (back) { state = structuredClone(base); done = 0; }
-  const before = done;
-  while (done < events.length && events[done].tick <= tick) apply(events[done++]);
-  if (back || done !== before) render();               // something happened
+/** Let time pass until `to`, and show it. */
+function advance(to) {
+  while (colony.tick < to) colony.step();
+  tick = to;
+  const before = events.length;
+  while (events.length && events[0].tick <= tick) apply(events.shift());
+  if (events.length !== before) render();              // something happened
   placeAnts();                                          // ants move all the time
-  $("scrub").min = baseTick; $("scrub").max = colony.tick; $("scrub").value = tick;
-  $("tick").textContent = `tick ${Math.floor(tick)}`;
-  $("now").hidden = tick > colony.tick - 1;
 }
-/** Forget the history up to now, so it doesn't grow for ever. */
-function startHistoryHere() {
-  seek(colony.tick);
-  base = structuredClone(state); baseTick = colony.tick; events.length = 0; done = 0;
-}
+/** Something was done to the colony between two ticks: show it at once. */
+const refresh = () => { advance(colony.tick); render(); };
 
-// ---------- Drawing the board once per run ----------
+// ---------- Drawing the board once per colony ----------
 /** Everything is placed at the simulator's own coordinates, so what looks far is far. */
-function put(cls, { x, y, w, h }, text) {
-  const e = el("div", cls, text); e.style.left = `${x}px`; e.style.top = `${y}px`;
+function put(cls, { x, y, w, h }, text, tag = "div") {
+  const e = el(tag, cls, text); e.style.left = `${x}px`; e.style.top = `${y}px`;
   if (w) e.style.width = `${w}px`; if (h) e.style.height = `${h}px`;
   $("stage").append(e); return e;
 }
@@ -206,6 +210,7 @@ function build() {
   for (const c of all) {
     const nth = Number(c.id.split(":")[1]) || 0;
     put("box", c); put("text title", { x: c.x + 10, y: c.y + 5 }, names[c.type] + (nth ? ` ${nth + 1}` : ""));
+    const ask = put("ask", { x: c.x + c.w - 26, y: c.y + 5 }, "?", "button"); ask.type = "button"; ask.dataset.topic = c.type; ask.setAttribute("aria-label", `About: ${names[c.type]}`);
     for (const q of c.cells) putCell(q, q.role === "pin" ? "door" : q.role === "bin" ? "pile" : "");
     const [first] = c.cells;
     if (c.type === "InputTracks") {
@@ -238,7 +243,7 @@ function build() {
     const pct = Math.round((colony.antSpeeds[i] / 20 - 1) * 100);
     const pace = el("span", "pace", `${pct > 0 ? "+" : ""}${pct}%`); pace.title = "Speed compared with an average ant";
     const kill = el("button", "kill", "Kill"); kill.type = "button"; kill.setAttribute("aria-label", `Kill ant ${i + 1}`);
-    kill.onclick = () => { seek(colony.tick); colony.kill(i + 1); advance(colony.tick + 1); };
+    kill.onclick = () => { colony.kill(i + 1); advance(colony.tick + 1); };
     const side = el("div"); side.style.textAlign = "right"; side.append(pace, kill);
     li.append(badge, d, side);
     li.onmouseenter = () => a.classList.add("pick"); li.onmouseleave = () => a.classList.remove("pick");
@@ -301,7 +306,7 @@ function render() {
 
   state.ants.forEach((a, i) => {
     for (const e of [antEls[i], listEls[i].badge]) { e.classList.toggle("carrying", a.carrying); e.classList.toggle("idle", a.idle); e.classList.toggle("trouble", a.trouble && !a.dead); e.classList.toggle("dead", a.dead); }
-    listEls[i].job.textContent = a.dead ? `Dead since tick ${a.stopped}` : a.job || "Idle";
+    listEls[i].job.textContent = a.dead ? "Dead" : a.job || "Idle";
     listEls[i].kill.disabled = a.dead;
     listEls[i].doing.textContent = a.doing; listEls[i].doing.classList.toggle("trouble", a.trouble);
   });
@@ -323,11 +328,9 @@ const keyEls = KEYS.map(k => {
 $("keys").append(...keyEls);
 function press(k) {
   const wasReady = colony.phase === "ready";
-  if (k === "=" && wasReady) startHistoryHere(); else if (k === "C") seek(colony.tick);
   calc.press(k);
-  seek(tick);
+  refresh();
   if (colony.phase !== "ready" && (k === "C" || wasReady)) setPlaying(true);      // the ants get going
-  render();
 }
 function renderCalculator() {
   $("display").textContent = calc.display;
@@ -343,19 +346,53 @@ function renderCalculator() {
   $("try").hidden = !calc.asked;
 }
 addEventListener("keydown", e => {
+  if (document.querySelector("dialog[open]")) return;                 // Escape closes the popup, not the sum
   if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest("input, select")) return;
   const k = { Enter: "=", Escape: "C", c: "C", Delete: "C" }[e.key] ?? e.key;
   if (!KEYS.includes(k) || (e.key === "Enter" && e.target.closest("button"))) return;
   e.preventDefault(); press(k);
 });
 
-// ---------- Time ----------
-/** Let time pass until `to`: first any history still ahead of the picture, then the colony itself. */
-function advance(to) {
-  while (colony.tick < to) colony.step();
-  if (colony.phase === "ready" && events.length > 50000) startHistoryHere();
-  seek(to);
+// ---------- How does this work? ----------
+function helpBlocks(blocks) {
+  const list = (tag, items) => { const l = el(tag); l.append(...items.map(i => el("li", "", i))); return l; };
+  return blocks.flatMap(b => {
+    if (b.h) return [el("h2", "", b.h)];
+    if (b.p) return [el("p", "", b.p)];
+    if (b.ul) return [list("ul", b.ul)];
+    if (b.ol) return [list("ol", b.ol)];
+    if (b.table) {
+      const t = el("table"), line = (tag, cells) => { const tr = el("tr"); tr.append(...cells.map(c => el(tag, c === "●" ? "pebble" : "", c))); return tr; };
+      t.append(line("th", b.table.head), ...b.table.rows.map(r => line("td", r)));
+      return [t];
+    }
+    const parts = el("div", "parts");
+    parts.append(...TOPICS.map(t => { const x = el("button", "", t.title); x.type = "button"; x.dataset.topic = t.id; x.append(el("small", "", t.short)); return x; }));
+    return [parts];
+  });
 }
+function openTopic(id) {
+  const topic = TOPICS.find(t => t.id === id), box = $("topic"), body = box.querySelector(".help");
+  $("topic-title").textContent = topic.title;
+  body.replaceChildren(...helpBlocks(topic.blocks));
+  if (id.startsWith("Gate")) {                          // the three gates share one procedure
+    const more = el("button", "", "How a gate is used"); more.type = "button"; more.dataset.topic = "gates"; body.append(more);
+  }
+  if (!box.open) box.showModal();
+  box.scrollTop = 0;
+}
+$("how").onclick = () => {
+  $("about").querySelector(".help").replaceChildren(...helpBlocks(overview(calc.sum)));
+  $("about").showModal(); $("about").scrollTop = 0;
+};
+addEventListener("click", e => {
+  const ask = e.target.closest("[data-topic]");
+  if (ask) openTopic(ask.dataset.topic);
+  else if (e.target.closest(".close") || e.target.matches("dialog")) e.target.closest("dialog").close();   // or a click beside it
+});
+for (const b of document.querySelectorAll("aside .ask")) b.setAttribute("aria-label", `About: ${TOPICS.find(t => t.id === b.dataset.topic).title}`);
+
+// ---------- Time ----------
 function frame(now) {
   if (!playing) return;
   const dt = Math.min(now - last, 100); last = now;
@@ -367,38 +404,26 @@ function setPlaying(on) {
   playing = on; last = performance.now(); render();
   if (start) requestAnimationFrame(frame);
 }
-/** Go to the previous or next moment at which something visible happens. */
-function step(dir) {
-  setPlaying(false);
-  const now = Math.floor(tick), seen = e => !UNSEEN.has(e.type);
-  if (dir < 0) return seek(events.filter(e => seen(e) && e.tick < now).pop()?.tick ?? baseTick);
-  let next = events.find(e => seen(e) && e.tick > now);
-  for (let i = 0; !next && i < 200; i++) { colony.step(); next = events.find(e => seen(e) && e.tick > now); }
-  seek(next ? next.tick : colony.tick);
-}
 /** A brand new board and brand new ants, with the settings from the form. */
 function newColony() {
   const f = new FormData($("form")), num = k => Number(f.get(k));
   settings = { ants: num("ants"), grains: num("grains"), memoryRows: num("memoryRows"), gatesPerKind: num("gatesPerKind"),
     cleanup: f.get("cleanup") === "true", whenOut: f.get("whenOut"), deathRisk: num("deathRisk") / 100, seed: num("seed") };
-  events = [];
-  const log = events;
-  colony = new Colony(settings, e => log.push(e));
+  const mine = [];
+  colony = new Colony(settings, e => mine.push(e));
+  events = mine;
   board = calculatorBoard(settings);
   calc = new Calculator(colony);
   build();
-  base = freshState(); baseTick = 0; state = null; done = 0; tick = 0;
+  state = freshState(); tick = 0;
   history.replaceState(null, "", `?${new URLSearchParams(f)}`);
   $("compare").replaceChildren();
-  seek(0);
+  refresh();
 }
 const enter = (a, b) => { for (const k of [...String(a), "+", ...String(b), "="]) press(k); };
 
 $("form").onsubmit = e => { e.preventDefault(); newColony(); setPlaying(true); };
 $("play").onclick = () => setPlaying(!playing);
-$("back").onclick = () => step(-1); $("next").onclick = () => step(1);
-$("now").onclick = () => seek(colony.tick);
-$("scrub").oninput = e => { setPlaying(false); seek(Number(e.target.value)); };
 addEventListener("resize", () => fit());
 
 $("try").onclick = async () => {

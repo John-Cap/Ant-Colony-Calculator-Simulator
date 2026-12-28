@@ -1,0 +1,9 @@
+services:
+  colony:
+    build: .
+    image: ant-colony-calculator
+    init: true          # so that it stops at once when asked to
+    environment:
+      PORT: ${PORT:-4173}
+    ports:
+      - "127.0.0.1:${PORT:-4173}:${PORT:-4173}"          # this computer only
