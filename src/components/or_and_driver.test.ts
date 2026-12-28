@@ -46,7 +46,7 @@ test("GateORAND: out = inA OR (inB AND inC)", () => {
     ports.inA.occupancy = a;
     ports.inB.occupancy = b;
     ports.inC.occupancy = c;
-    const { out } = GateORANDDriver.evaluateFromPorts(ports);
+    const { out } = GateORANDDriver.evaluateFromPorts!(ports);
     assert.equal(out, expected, `a=${a} b=${b} c=${c}`);
   }
 });

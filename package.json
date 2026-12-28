@@ -5,8 +5,11 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "printvirtualcalc": "node dist/dev/print_virtual.js",
-    "boardTest":"node --test dist/**/*.test.js",
-    "demoCLA4":"node dist/main.js"
+    "boardTest":"node --test dist",
+    "test": "npm run build && node --test dist",
+    "demoCLA4":"node dist/main.js",
+    "colony": "node dist/dev/run_colony.js",
+    "view": "npm run build && node dist/ui/server.js"
   },
   "devDependencies": {
     "@types/node": "^24.3.0",

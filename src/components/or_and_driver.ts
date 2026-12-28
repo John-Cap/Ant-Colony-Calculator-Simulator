@@ -9,7 +9,7 @@ export interface OrAndPorts extends PortsBase {
     pin: Cell;   // actuator pin (kept for symmetry with other gates)
 }
 
-export interface OrAndEval { out: 0 | 1; }
+export type OrAndEval = { out: 0 | 1 };
 
 // Tiny helper for hard failures
 const fail = (msg: string): never => { throw new Error(msg); };

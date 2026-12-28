@@ -1,0 +1,822 @@
+  tick   who     step              what happens
+     0           Lay out C0        C0 = 0, binary 0: no pebbles needed
+     0           Lay out C0        C0 is laid out
+     0           Lay out A         A = 5, binary 0101: a pebble is needed in A0, A2
+     0           Lay out B         B = 3, binary 0011: a pebble is needed in B0, B1
+     0           Calculate P3      A3, B3 known; P3 = A3 XOR B3
+     0           Calculate G3      A3, B3 known; G3 = A3 AND B3
+     0   Ant 1   Lay out A         takes job 1: place pebble in A0
+     0   Ant 2   Lay out A         takes job 2: place pebble in A2
+     0   Ant 3   Lay out B         takes job 3: place pebble in B0
+     0   Ant 4   Lay out B         takes job 4: place pebble in B1
+     0   Ant 5   Calculate P3      takes job 5: reserve a memory row for P3
+     0   Ant 6   Calculate G3      takes job 6: reserve a memory row for G3
+     2   Ant 1   Lay out A         takes a pebble from the pile (249 left)
+     2   Ant 2   Lay out A         takes a pebble from the pile (248 left)
+     2   Ant 3   Lay out B         takes a pebble from the pile (247 left)
+     2   Ant 4   Lay out B         takes a pebble from the pile (246 left)
+     2   Ant 5   Calculate P3      takes a pebble from the pile (245 left)
+     2   Ant 6   Calculate G3      takes a pebble from the pile (244 left)
+    18   Ant 3   Lay out B         puts the pebble in input B0
+    18   Ant 4   Lay out B         puts the pebble in input B1
+    18           Lay out B         B is laid out
+    18           Calculate P1      A1, B1 known; P1 = A1 XOR B1
+    18           Calculate G1      A1, B1 known; G1 = A1 AND B1
+    18   Ant 3   Calculate P1      takes job 7: reserve a memory row for P1
+    18   Ant 4   Calculate G1      takes job 8: reserve a memory row for G1
+    20   Ant 1   Lay out A         puts the pebble in input A0
+    20   Ant 2   Lay out A         puts the pebble in input A2
+    20           Lay out A         A is laid out
+    20           Calculate P0      A0, B0 known; P0 = A0 XOR B0
+    20           Calculate G0      A0, B0 known; G0 = A0 AND B0
+    20           Calculate P2      A2, B2 known; P2 = A2 XOR B2
+    20           Calculate G2      A2, B2 known; G2 = A2 AND B2
+    20   Ant 1   Calculate P0      takes job 9: reserve a memory row for P0
+    20   Ant 2   Calculate G0      takes job 10: reserve a memory row for G0
+    24   Ant 5   Calculate P3      finds row 1 unreserved
+    24   Ant 6   Calculate G3      finds row 1 unreserved
+    26   Ant 5   Calculate P3      puts the pebble in row 1 'Reserved'
+    26   Ant 6   Calculate G3      sees row 1 was just reserved by another ant and looks again
+    26           Calculate P3      the XOR gate is free; load A3, B3
+    26   Ant 5   Calculate P2      takes job 11: reserve a memory row for P2
+    27   Ant 6   Calculate G3      finds row 2 unreserved
+    30   Ant 6   Calculate G3      puts the pebble in row 2 'Reserved'
+    30           Calculate G3      the AND gate is free; load A3, B3
+    30   Ant 6   Calculate G2      takes job 12: reserve a memory row for G2
+    34   Ant 3   Calculate P1      takes a pebble from the pile (243 left)
+    34   Ant 4   Calculate G1      takes a pebble from the pile (242 left)
+    38   Ant 1   Calculate P0      takes a pebble from the pile (241 left)
+    38   Ant 2   Calculate G0      takes a pebble from the pile (240 left)
+    48   Ant 5   Calculate P2      takes a pebble from the pile (239 left)
+    52   Ant 6   Calculate G2      takes a pebble from the pile (238 left)
+    56   Ant 3   Calculate P1      finds row 3 unreserved
+    56   Ant 4   Calculate G1      finds row 3 unreserved
+    60   Ant 1   Calculate P0      finds row 3 unreserved
+    60   Ant 2   Calculate G0      finds row 3 unreserved
+    60   Ant 3   Calculate P1      puts the pebble in row 3 'Reserved'
+    60   Ant 4   Calculate G1      sees row 3 was just reserved by another ant and looks again
+    60   Ant 3   Calculate P3      takes job 13: place pebble in row 1 'P'
+    61   Ant 4   Calculate G1      finds row 4 unreserved
+    64   Ant 1   Calculate P0      sees row 3 was just reserved by another ant and looks again
+    64   Ant 2   Calculate G0      sees row 3 was just reserved by another ant and looks again
+    64   Ant 4   Calculate G1      puts the pebble in row 4 'Reserved'
+    64   Ant 4   Calculate P3      takes job 14: place pebble in row 1 '3'
+    65   Ant 1   Calculate P0      finds row 5 unreserved
+    65   Ant 2   Calculate G0      finds row 5 unreserved
+    69   Ant 1   Calculate P0      puts the pebble in row 5 'Reserved'
+    69   Ant 2   Calculate G0      sees row 5 was just reserved by another ant and looks again
+    69   Ant 1   Calculate P3      takes job 15: load A3 into XOR gate input 1
+    70   Ant 2   Calculate G0      finds row 6 unreserved
+    70   Ant 5   Calculate P2      finds row 6 unreserved
+    73   Ant 2   Calculate G0      puts the pebble in row 6 'Reserved'
+    73   Ant 2   Calculate P3      takes job 16: load B3 into XOR gate input 2
+    74   Ant 6   Calculate G2      finds row 7 unreserved
+    78   Ant 5   Calculate P2      sees row 6 was just reserved by another ant and looks again
+    79   Ant 5   Calculate P2      finds row 7 unreserved
+    82   Ant 3   Calculate P3      takes a pebble from the pile (237 left)
+    82   Ant 5   Calculate P2      puts the pebble in row 7 'Reserved'
+    82   Ant 5   Calculate G3      takes job 17: place pebble in row 2 'G'
+    84   Ant 6   Calculate G2      sees row 7 was just reserved by another ant and looks again
+    85   Ant 6   Calculate G2      finds row 8 unreserved
+    86   Ant 4   Calculate P3      takes a pebble from the pile (236 left)
+    88   Ant 6   Calculate G2      puts the pebble in row 8 'Reserved'
+    88   Ant 6   Calculate G3      takes job 18: place pebble in row 2 '3'
+    92   Ant 3   Calculate P3      puts the pebble in row 1 'P'
+    92   Ant 3   Calculate G3      takes job 19: load A3 into AND gate input 1
+   100   Ant 1   Calculate P3      looks at input A3: empty, so A3 = 0
+   100   Ant 1   Calculate G3      takes job 20: load B3 into AND gate input 2
+   102   Ant 4   Calculate P3      puts the pebble in row 1 '3'
+   102   Ant 4   Calculate P1      takes job 21: place pebble in row 3 'P'
+   103   Ant 1   Calculate G3      looks at input B3: empty, so B3 = 0
+   103   Ant 1   Calculate P1      takes job 22: place pebble in row 3 '1'
+   104   Ant 2   Calculate P3      looks at input B3: empty, so B3 = 0
+   104   Ant 2   Calculate G1      takes job 23: place pebble in row 4 'G'
+   105   Ant 5   Calculate G3      takes a pebble from the pile (235 left)
+   111   Ant 3   Calculate G3      looks at input A3: empty, so A3 = 0
+   111   Ant 6   Calculate G3      takes a pebble from the pile (234 left)
+   111   Ant 3   Calculate G1      takes job 24: place pebble in row 4 '1'
+   116   Ant 5   Calculate G3      puts the pebble in row 2 'G'
+   116   Ant 5   Calculate P0      takes job 25: place pebble in row 5 'P'
+   118   Ant 4   Calculate P1      takes a pebble from the pile (233 left)
+   119   Ant 1   Calculate P1      takes a pebble from the pile (232 left)
+   120   Ant 2   Calculate G1      takes a pebble from the pile (231 left)
+   127   Ant 5   Calculate P0      takes a pebble from the pile (230 left)
+   127   Ant 6   Calculate G3      puts the pebble in row 2 '3'
+   127   Ant 6   Calculate P0      takes job 26: place pebble in row 5 '0'
+   128   Ant 4   Calculate P1      puts the pebble in row 3 'P'
+   128   Ant 4   Calculate G0      takes job 27: place pebble in row 6 'G'
+   129   Ant 3   Calculate G1      takes a pebble from the pile (229 left)
+   131   Ant 2   Calculate G1      puts the pebble in row 4 'G'
+   131   Ant 2   Calculate G0      takes job 28: place pebble in row 6 '0'
+   137   Ant 1   Calculate P1      puts the pebble in row 3 '1'
+   137   Ant 1   Calculate P2      takes job 29: place pebble in row 7 'P'
+   138   Ant 4   Calculate G0      takes a pebble from the pile (228 left)
+   138   Ant 5   Calculate P0      puts the pebble in row 5 'P'
+   138   Ant 5   Calculate P2      takes job 30: place pebble in row 7 '2'
+   142   Ant 2   Calculate G0      takes a pebble from the pile (227 left)
+   143   Ant 6   Calculate P0      takes a pebble from the pile (226 left)
+   147   Ant 3   Calculate G1      puts the pebble in row 4 '1'
+   147   Ant 3   Calculate G2      takes job 31: place pebble in row 8 'G'
+   149   Ant 5   Calculate P2      takes a pebble from the pile (225 left)
+   150   Ant 4   Calculate G0      puts the pebble in row 6 'G'
+   150   Ant 4   Calculate G2      takes job 32: place pebble in row 8 '2'
+   155   Ant 1   Calculate P2      takes a pebble from the pile (224 left)
+   162   Ant 2   Calculate G0      puts the pebble in row 6 '0'
+   162   Ant 4   Calculate G2      takes a pebble from the pile (223 left)
+   162   Ant 2   Calculate P3      takes job 33: operate the XOR gate for P3
+   163   Ant 6   Calculate P0      puts the pebble in row 5 '0'
+   163   Ant 6   Calculate G3      takes job 34: operate the AND gate for G3
+   165   Ant 3   Calculate G2      takes a pebble from the pile (222 left)
+   167   Ant 1   Calculate P2      puts the pebble in row 7 'P'
+   167   Ant 5   Calculate P2      puts the pebble in row 7 '2'
+   179   Ant 3   Calculate G2      puts the pebble in row 8 'G'
+   181   Ant 4   Calculate G2      puts the pebble in row 8 '2'
+   182   Ant 2   Calculate P3      takes a pebble from the pile (221 left)
+   183   Ant 6   Calculate G3      takes a pebble from the pile (220 left)
+   201   Ant 6   Calculate G3      tries the AND gate loaded with 0, 0: blocked, so 0
+   201           Calculate G3      the AND gate is empty again
+   201           Calculate G1      the AND gate is free; load A1, B1
+   201   Ant 1   Calculate G1      takes job 35: load A1 into AND gate input 1
+   201   Ant 3   Calculate G1      takes job 36: load B1 into AND gate input 2
+   203   Ant 2   Calculate P3      tries the XOR gate loaded with 0, 0: blocked, so 0
+   203           Calculate P3      the XOR gate is empty again
+   203           Calculate P1      the XOR gate is free; load A1, B1
+   203   Ant 4   Calculate P1      takes job 37: load A1 into XOR gate input 1
+   203   Ant 5   Calculate P1      takes job 38: load B1 into XOR gate input 2
+   219   Ant 6   Calculate G3      puts the pebble back on the pile (221 there)
+   219   Ant 6   Calculate G3      takes job 39: place pebble in row 2 'Read ready'
+   221   Ant 6   Calculate G3      takes a pebble from the pile (220 left)
+   224   Ant 2   Calculate P3      puts the pebble back on the pile (221 there)
+   224   Ant 2   Calculate P3      takes job 40: place pebble in row 1 'Read ready'
+   226   Ant 1   Calculate G1      looks at input A1: empty, so A1 = 0
+   226   Ant 2   Calculate P3      takes a pebble from the pile (220 left)
+   226   Ant 3   Calculate G1      looks at input B1: pebble, so B1 = 1
+   230   Ant 5   Calculate P1      looks at input B1: pebble, so B1 = 1
+   232   Ant 4   Calculate P1      looks at input A1: empty, so A1 = 0
+   242   Ant 3   Calculate G1      takes a pebble from the pile (219 left)
+   244   Ant 6   Calculate G3      puts the pebble in row 2 'Read ready'
+   244           Calculate G3      row 2 is read ready: G3 = 0
+   246   Ant 5   Calculate P1      takes a pebble from the pile (218 left)
+   249   Ant 2   Calculate P3      puts the pebble in row 1 'Read ready'
+   249           Calculate P3      row 1 is read ready: P3 = 0
+   257   Ant 3   Calculate G1      puts the pebble in AND gate input 2
+   257   Ant 1   Calculate G1      takes job 41: operate the AND gate for G1
+   264   Ant 5   Calculate P1      puts the pebble in XOR gate input 2
+   264   Ant 2   Calculate P1      takes job 42: operate the XOR gate for P1
+   275   Ant 1   Calculate G1      takes a pebble from the pile (217 left)
+   287   Ant 2   Calculate P1      takes a pebble from the pile (216 left)
+   293   Ant 1   Calculate G1      tries the AND gate loaded with 0, 1: blocked, so 0
+   293   Ant 3   Calculate G1      takes job 43: clear AND gate input 2
+   295   Ant 3   Calculate G1      lifts the pebble out of AND gate input 2
+   308   Ant 2   Calculate P1      tries the XOR gate loaded with 0, 1: gets through, so 1
+   308   Ant 4   Calculate P1      takes job 44: clear XOR gate input 2
+   310   Ant 3   Calculate G1      puts the pebble back on the pile (217 there)
+   310           Calculate G1      the AND gate is empty again
+   310           Calculate G0      the AND gate is free; load A0, B0
+   310   Ant 3   Calculate G0      takes job 45: load A0 into AND gate input 1
+   310   Ant 5   Calculate G0      takes job 46: load B0 into AND gate input 2
+   311   Ant 1   Calculate G1      puts the pebble back on the pile (218 there)
+   311   Ant 1   Calculate G1      takes job 47: place pebble in row 4 'Read ready'
+   313   Ant 1   Calculate G1      takes a pebble from the pile (217 left)
+   318   Ant 4   Calculate P1      lifts the pebble out of XOR gate input 2
+   319   Ant 5   Calculate G0      looks at input B0: pebble, so B0 = 1
+   327   Ant 2   Calculate P1      puts the pebble in row 3 'Value'
+   327   Ant 2   Calculate P1      takes job 48: place pebble in row 3 'Read ready'
+   328   Ant 3   Calculate G0      looks at input A0: pebble, so A0 = 1
+   335   Ant 5   Calculate G0      takes a pebble from the pile (216 left)
+   336   Ant 1   Calculate G1      puts the pebble in row 4 'Read ready'
+   336           Calculate G1      row 4 is read ready: G1 = 0
+   336   Ant 4   Calculate P1      puts the pebble back on the pile (217 there)
+   336           Calculate P1      the XOR gate is empty again
+   336           Calculate P0      the XOR gate is free; load A0, B0
+   336   Ant 1   Calculate P0      takes job 49: load A0 into XOR gate input 1
+   336   Ant 4   Calculate P0      takes job 50: load B0 into XOR gate input 2
+   346   Ant 3   Calculate G0      takes a pebble from the pile (216 left)
+   348   Ant 2   Calculate P1      takes a pebble from the pile (215 left)
+   350   Ant 5   Calculate G0      puts the pebble in AND gate input 2
+   352   Ant 4   Calculate P0      looks at input B0: pebble, so B0 = 1
+   361   Ant 3   Calculate G0      puts the pebble in AND gate input 1
+   361   Ant 3   Calculate G0      takes job 51: operate the AND gate for G0
+   364   Ant 1   Calculate P0      looks at input A0: pebble, so A0 = 1
+   368   Ant 4   Calculate P0      takes a pebble from the pile (214 left)
+   371   Ant 2   Calculate P1      puts the pebble in row 3 'Read ready'
+   371           Calculate P1      row 3 is read ready: P1 = 1
+   376   Ant 3   Calculate G0      takes a pebble from the pile (213 left)
+   382   Ant 1   Calculate P0      takes a pebble from the pile (212 left)
+   386   Ant 4   Calculate P0      puts the pebble in XOR gate input 2
+   394   Ant 3   Calculate G0      tries the AND gate loaded with 1, 1: gets through, so 1
+   394   Ant 2   Calculate G0      takes job 52: clear AND gate input 1
+   394   Ant 4   Calculate G0      takes job 53: clear AND gate input 2
+   399   Ant 4   Calculate G0      lifts the pebble out of AND gate input 2
+   400   Ant 1   Calculate P0      puts the pebble in XOR gate input 1
+   400   Ant 1   Calculate P0      takes job 54: operate the XOR gate for P0
+   412   Ant 2   Calculate G0      lifts the pebble out of AND gate input 1
+   413   Ant 3   Calculate G0      puts the pebble in row 6 'Value'
+   413   Ant 3   Calculate G0      takes job 55: place pebble in row 6 'Read ready'
+   414   Ant 4   Calculate G0      puts the pebble back on the pile (213 there)
+   418   Ant 1   Calculate P0      takes a pebble from the pile (212 left)
+   427   Ant 2   Calculate G0      puts the pebble back on the pile (213 there)
+   427           Calculate G0      the AND gate is empty again
+   427           Calculate G2      the AND gate is free; load A2, B2
+   427   Ant 2   Calculate G2      takes job 56: load A2 into AND gate input 1
+   427   Ant 4   Calculate G2      takes job 57: load B2 into AND gate input 2
+   434   Ant 3   Calculate G0      takes a pebble from the pile (212 left)
+   439   Ant 1   Calculate P0      tries the XOR gate loaded with 1, 1: blocked, so 0
+   439   Ant 5   Calculate P0      takes job 58: clear XOR gate input 1
+   439   Ant 6   Calculate P0      takes job 59: clear XOR gate input 2
+   443   Ant 4   Calculate G2      looks at input B2: empty, so B2 = 0
+   445   Ant 2   Calculate G2      looks at input A2: pebble, so A2 = 1
+   445   Ant 5   Calculate P0      lifts the pebble out of XOR gate input 1
+   458   Ant 3   Calculate G0      puts the pebble in row 6 'Read ready'
+   458           Calculate G0      row 6 is read ready: G0 = 1
+   458   Ant 6   Calculate P0      lifts the pebble out of XOR gate input 2
+   458           Calculate G[1:0]  G1, P1, G0 known; G[1:0] = G1 OR (P1 AND G0)
+   458   Ant 3   Calculate G[1:0]  takes job 60: reserve a memory row for G[1:0]
+   460   Ant 1   Calculate P0      puts the pebble back on the pile (213 there)
+   460   Ant 1   Calculate P0      takes job 61: place pebble in row 5 'Read ready'
+   462   Ant 1   Calculate P0      takes a pebble from the pile (212 left)
+   463   Ant 2   Calculate G2      takes a pebble from the pile (211 left)
+   463   Ant 5   Calculate P0      puts the pebble back on the pile (212 there)
+   476   Ant 6   Calculate P0      puts the pebble back on the pile (213 there)
+   476           Calculate P0      the XOR gate is empty again
+   476           Calculate P2      the XOR gate is free; load A2, B2
+   476   Ant 4   Calculate P2      takes job 62: load A2 into XOR gate input 1
+   476   Ant 5   Calculate P2      takes job 63: load B2 into XOR gate input 2
+   478   Ant 2   Calculate G2      puts the pebble in AND gate input 1
+   478   Ant 2   Calculate G2      takes job 64: operate the AND gate for G2
+   479   Ant 4   Calculate P2      looks at input A2: pebble, so A2 = 1
+   482   Ant 3   Calculate G[1:0]  takes a pebble from the pile (212 left)
+   485   Ant 1   Calculate P0      puts the pebble in row 5 'Read ready'
+   485           Calculate P0      row 5 is read ready: P0 = 0
+   485           Calculate S0      P0, C0 known; S0 = P0 XOR C0
+   485           Calculate C1      G0, P0, C0 known; C1 = G0 OR (P0 AND C0)
+   485           Calculate P[1:0]  P1, P0 known; P[1:0] = P1 AND P0
+   485   Ant 1   Calculate S0      takes job 65: reserve a memory row for S0
+   485   Ant 6   Calculate C1      takes job 66: reserve a memory row for C1
+   487   Ant 6   Calculate C1      takes a pebble from the pile (211 left)
+   492   Ant 5   Calculate P2      looks at input B2: empty, so B2 = 0
+   492   Ant 5   Calculate P[1:0]  takes job 67: reserve a memory row for P[1:0]
+   493   Ant 2   Calculate G2      takes a pebble from the pile (210 left)
+   497   Ant 4   Calculate P2      takes a pebble from the pile (209 left)
+   504   Ant 3   Calculate G[1:0]  finds row 9 unreserved
+   508   Ant 1   Calculate S0      takes a pebble from the pile (208 left)
+   508   Ant 5   Calculate P[1:0]  takes a pebble from the pile (207 left)
+   509   Ant 6   Calculate C1      finds row 9 unreserved
+   511   Ant 2   Calculate G2      tries the AND gate loaded with 1, 0: blocked, so 0
+   515   Ant 4   Calculate P2      puts the pebble in XOR gate input 1
+   515   Ant 4   Calculate G2      takes job 68: clear AND gate input 1
+   517   Ant 3   Calculate G[1:0]  puts the pebble in row 9 'Reserved'
+   517           Calculate G[1:0]  the AND/OR gate is free; load G1, P1, G0
+   517   Ant 3   Calculate P2      takes job 69: operate the XOR gate for P2
+   520   Ant 4   Calculate G2      lifts the pebble out of AND gate input 1
+   522   Ant 6   Calculate C1      sees row 9 was just reserved by another ant and looks again
+   523   Ant 6   Calculate C1      finds row 10 unreserved
+   526   Ant 6   Calculate C1      puts the pebble in row 10 'Reserved'
+   526   Ant 6   Calculate G[1:0]  takes job 70: place pebble in row 9 'G'
+   529   Ant 2   Calculate G2      puts the pebble back on the pile (208 there)
+   529   Ant 2   Calculate G[1:0]  takes job 71: place pebble in row 9 '1'
+   530   Ant 1   Calculate S0      finds row 11 unreserved
+   530   Ant 5   Calculate P[1:0]  finds row 11 unreserved
+   531   Ant 2   Calculate G[1:0]  takes a pebble from the pile (207 left)
+   535   Ant 4   Calculate G2      puts the pebble back on the pile (208 there)
+   535           Calculate G2      the AND gate is empty again
+   535   Ant 4   Calculate G[1:0]  takes job 72: place pebble in row 9 '0'
+   537   Ant 4   Calculate G[1:0]  takes a pebble from the pile (207 left)
+   541   Ant 3   Calculate P2      takes a pebble from the pile (206 left)
+   545   Ant 1   Calculate S0      puts the pebble in row 11 'Reserved'
+   545   Ant 5   Calculate P[1:0]  sees row 11 was just reserved by another ant and looks again
+   545   Ant 1   Calculate G[1:0]  takes job 73: load G1 into AND/OR gate input 1
+   546   Ant 5   Calculate P[1:0]  finds row 12 unreserved
+   549   Ant 5   Calculate P[1:0]  puts the pebble in row 12 'Reserved'
+   549           Calculate P[1:0]  the AND gate is free; load P1, P0
+   549   Ant 5   Calculate G[1:0]  takes job 74: load P1 into AND/OR gate input 2
+   550   Ant 6   Calculate G[1:0]  takes a pebble from the pile (205 left)
+   552   Ant 2   Calculate G[1:0]  puts the pebble in row 9 '1'
+   552   Ant 2   Calculate G[1:0]  takes job 75: load G0 into AND/OR gate input 3
+   556   Ant 1   Calculate G[1:0]  looks at row 4 'Value': empty, so G1 = 0
+   556   Ant 1   Calculate C1      takes job 76: place pebble in row 10 'C'
+   558   Ant 2   Calculate G[1:0]  looks at row 6 'Value': pebble, so G0 = 1
+   559   Ant 4   Calculate G[1:0]  puts the pebble in row 9 '0'
+   559   Ant 4   Calculate C1      takes job 77: place pebble in row 10 '1'
+   562   Ant 3   Calculate P2      tries the XOR gate loaded with 1, 0: gets through, so 1
+   563   Ant 5   Calculate G[1:0]  looks at row 3 'Value': pebble, so P1 = 1
+   565   Ant 6   Calculate G[1:0]  puts the pebble in row 9 'G'
+   565   Ant 6   Calculate G2      takes job 78: place pebble in row 8 'Read ready'
+   577   Ant 1   Calculate C1      takes a pebble from the pile (204 left)
+   579   Ant 2   Calculate G[1:0]  takes a pebble from the pile (203 left)
+   580   Ant 6   Calculate G2      takes a pebble from the pile (202 left)
+   581   Ant 4   Calculate C1      takes a pebble from the pile (201 left)
+   584   Ant 5   Calculate G[1:0]  takes a pebble from the pile (200 left)
+   586   Ant 3   Calculate P2      puts the pebble in row 7 'Value'
+   586   Ant 3   Calculate S0      takes job 79: place pebble in row 11 'S'
+   593   Ant 1   Calculate C1      puts the pebble in row 10 'C'
+   593   Ant 2   Calculate G[1:0]  puts the pebble in AND/OR gate input 3
+   593   Ant 1   Calculate S0      takes job 80: place pebble in row 11 '0'
+   593   Ant 2   Calculate P[1:0]  takes job 81: place pebble in row 12 'P'
+   597   Ant 5   Calculate G[1:0]  puts the pebble in AND/OR gate input 2
+   597   Ant 5   Calculate P[1:0]  takes job 82: place pebble in row 12 '1'
+   602   Ant 4   Calculate C1      puts the pebble in row 10 '1'
+   602   Ant 4   Calculate P[1:0]  takes job 83: place pebble in row 12 '0'
+   604   Ant 6   Calculate G2      puts the pebble in row 8 'Read ready'
+   604           Calculate G2      row 8 is read ready: G2 = 0
+   604           Calculate G[3:2]  G3, P3, G2 known; G[3:2] = G3 OR (P3 AND G2)
+   604   Ant 6   Calculate P[1:0]  takes job 84: load P1 into AND gate input 1
+   607   Ant 2   Calculate P[1:0]  takes a pebble from the pile (199 left)
+   608   Ant 3   Calculate S0      takes a pebble from the pile (198 left)
+   609   Ant 1   Calculate S0      takes a pebble from the pile (197 left)
+   610   Ant 5   Calculate P[1:0]  takes a pebble from the pile (196 left)
+   613   Ant 6   Calculate P[1:0]  looks at row 3 'Value': pebble, so P1 = 1
+   623   Ant 4   Calculate P[1:0]  takes a pebble from the pile (195 left)
+   624   Ant 2   Calculate P[1:0]  puts the pebble in row 12 'P'
+   624   Ant 2   Calculate P[1:0]  takes job 85: load P0 into AND gate input 2
+   626   Ant 3   Calculate S0      puts the pebble in row 11 'S'
+   626   Ant 3   Calculate P2      takes job 86: clear XOR gate input 1
+   632   Ant 1   Calculate S0      puts the pebble in row 11 '0'
+   632   Ant 1   Calculate P2      takes job 87: place pebble in row 7 'Read ready'
+   633   Ant 5   Calculate P[1:0]  puts the pebble in row 12 '1'
+   633   Ant 5   Calculate G[1:0]  takes job 88: operate the AND/OR gate for G[1:0]
+   634   Ant 6   Calculate P[1:0]  takes a pebble from the pile (194 left)
+   640   Ant 2   Calculate P[1:0]  looks at row 5 'Value': empty, so P0 = 0
+   640   Ant 2   Calculate G[3:2]  takes job 89: reserve a memory row for G[3:2]
+   647   Ant 4   Calculate P[1:0]  puts the pebble in row 12 '0'
+   649   Ant 6   Calculate P[1:0]  puts the pebble in AND gate input 1
+   649   Ant 4   Calculate P[1:0]  takes job 90: operate the AND gate for P[1:0]
+   653   Ant 3   Calculate P2      lifts the pebble out of XOR gate input 1
+   655   Ant 1   Calculate P2      takes a pebble from the pile (193 left)
+   656   Ant 5   Calculate G[1:0]  takes a pebble from the pile (192 left)
+   661   Ant 2   Calculate G[3:2]  takes a pebble from the pile (191 left)
+   671   Ant 3   Calculate P2      puts the pebble back on the pile (192 there)
+   671           Calculate P2      the XOR gate is empty again
+   671           Calculate S0      the XOR gate is free; load P0, C0
+   671   Ant 3   Calculate S0      takes job 91: load P0 into XOR gate input 1
+   671   Ant 6   Calculate S0      takes job 92: load C0 into XOR gate input 2
+   672   Ant 5   Calculate G[1:0]  tries the AND/OR gate loaded with 0, 1, 1: gets through, so 1
+   673   Ant 4   Calculate P[1:0]  takes a pebble from the pile (191 left)
+   679   Ant 1   Calculate P2      puts the pebble in row 7 'Read ready'
+   679           Calculate P2      row 7 is read ready: P2 = 1
+   679   Ant 6   Calculate S0      looks at input C0: empty, so C0 = 0
+   679           Calculate P[3:2]  P3, P2 known; P[3:2] = P3 AND P2
+   679   Ant 1   Calculate G[1:0]  takes job 93: clear AND/OR gate input 2
+   679   Ant 6   Calculate G[1:0]  takes job 94: clear AND/OR gate input 3
+   683   Ant 2   Calculate G[3:2]  finds row 13 unreserved
+   691   Ant 4   Calculate P[1:0]  tries the AND gate loaded with 1, 0: blocked, so 0
+   691   Ant 5   Calculate G[1:0]  puts the pebble in row 9 'Value'
+   691   Ant 5   Calculate P[3:2]  takes job 95: reserve a memory row for P[3:2]
+   692   Ant 3   Calculate S0      looks at row 5 'Value': empty, so P0 = 0
+   692   Ant 6   Calculate G[1:0]  lifts the pebble out of AND/OR gate input 3
+   692   Ant 3   Calculate P[1:0]  takes job 96: clear AND gate input 1
+   698   Ant 1   Calculate G[1:0]  lifts the pebble out of AND/OR gate input 2
+   701   Ant 2   Calculate G[3:2]  puts the pebble in row 13 'Reserved'
+   701   Ant 2   Calculate G[1:0]  takes job 97: place pebble in row 9 'Read ready'
+   706   Ant 6   Calculate G[1:0]  puts the pebble back on the pile (192 there)
+   706   Ant 6   Calculate S0      takes job 98: operate the XOR gate for S0
+   708   Ant 6   Calculate S0      takes a pebble from the pile (191 left)
+   709   Ant 4   Calculate P[1:0]  puts the pebble back on the pile (192 there)
+   709   Ant 4   Calculate G[3:2]  takes job 99: place pebble in row 13 'G'
+   710   Ant 3   Calculate P[1:0]  lifts the pebble out of AND gate input 1
+   711   Ant 1   Calculate G[1:0]  puts the pebble back on the pile (193 there)
+   711           Calculate G[1:0]  the AND/OR gate is empty again
+   711   Ant 4   Calculate G[3:2]  takes a pebble from the pile (192 left)
+   711           Calculate C1      the AND/OR gate is free; load G0, P0, C0
+   711   Ant 1   Calculate G[3:2]  takes job 100: place pebble in row 13 '3'
+   713   Ant 1   Calculate G[3:2]  takes a pebble from the pile (191 left)
+   714   Ant 5   Calculate P[3:2]  takes a pebble from the pile (190 left)
+   725   Ant 3   Calculate P[1:0]  puts the pebble back on the pile (191 there)
+   725           Calculate P[1:0]  the AND gate is empty again
+   725   Ant 3   Calculate G[3:2]  takes job 101: place pebble in row 13 '2'
+   727   Ant 2   Calculate G[1:0]  takes a pebble from the pile (190 left)
+   727   Ant 3   Calculate G[3:2]  takes a pebble from the pile (189 left)
+   729   Ant 6   Calculate S0      tries the XOR gate loaded with 0, 0: blocked, so 0
+   729           Calculate S0      the XOR gate is empty again
+   730   Ant 4   Calculate G[3:2]  puts the pebble in row 13 'G'
+   730   Ant 4   Calculate P[1:0]  takes job 102: place pebble in row 12 'Read ready'
+   735   Ant 1   Calculate G[3:2]  puts the pebble in row 13 '3'
+   735   Ant 1   Calculate C1      takes job 103: load G0 into AND/OR gate input 1
+   736   Ant 5   Calculate P[3:2]  finds row 14 unreserved
+   747   Ant 1   Calculate C1      looks at row 6 'Value': pebble, so G0 = 1
+   749   Ant 4   Calculate P[1:0]  takes a pebble from the pile (188 left)
+   750   Ant 3   Calculate G[3:2]  puts the pebble in row 13 '2'
+   750   Ant 6   Calculate S0      puts the pebble back on the pile (189 there)
+   750   Ant 3   Calculate C1      takes job 104: load P0 into AND/OR gate input 2
+   750   Ant 6   Calculate C1      takes job 105: load C0 into AND/OR gate input 3
+   752   Ant 2   Calculate G[1:0]  puts the pebble in row 9 'Read ready'
+   752           Calculate G[1:0]  row 9 is read ready: G[1:0] = 1
+   752           Calculate G[2:0]  G2, P2, G[1:0] known; G[2:0] = G2 OR (P2 AND G[1:0])
+   752   Ant 2   Calculate S0      takes job 106: place pebble in row 11 'Read ready'
+   756   Ant 5   Calculate P[3:2]  puts the pebble in row 14 'Reserved'
+   756           Calculate P[3:2]  the AND gate is free; load P3, P2
+   756   Ant 5   Calculate G[2:0]  takes job 107: reserve a memory row for G[2:0]
+   763   Ant 3   Calculate C1      looks at row 5 'Value': empty, so P0 = 0
+   763   Ant 3   Calculate P[3:2]  takes job 108: place pebble in row 14 'P'
+   767   Ant 6   Calculate C1      looks at input C0: empty, so C0 = 0
+   767   Ant 6   Calculate P[3:2]  takes job 109: place pebble in row 14 '3'
+   768   Ant 1   Calculate C1      takes a pebble from the pile (188 left)
+   776   Ant 4   Calculate P[1:0]  puts the pebble in row 12 'Read ready'
+   776           Calculate P[1:0]  row 12 is read ready: P[1:0] = 0
+   776           Calculate C2      G[1:0], P[1:0], C0 known; C2 = G[1:0] OR (P[1:0] AND C0)
+   776           Calculate P[2:0]  P2, P[1:0] known; P[2:0] = P2 AND P[1:0]
+   776   Ant 4   Calculate P[3:2]  takes job 110: place pebble in row 14 '2'
+   777   Ant 2   Calculate S0      takes a pebble from the pile (187 left)
+   780   Ant 1   Calculate C1      puts the pebble in AND/OR gate input 1
+   780   Ant 1   Calculate P[3:2]  takes job 111: load P3 into AND gate input 1
+   783   Ant 5   Calculate G[2:0]  takes a pebble from the pile (186 left)
+   784   Ant 3   Calculate P[3:2]  takes a pebble from the pile (185 left)
+   784   Ant 6   Calculate P[3:2]  takes a pebble from the pile (184 left)
+   793   Ant 1   Calculate P[3:2]  looks at row 1 'Value': empty, so P3 = 0
+   793   Ant 1   Calculate P[3:2]  takes job 112: load P2 into AND gate input 2
+   803   Ant 1   Calculate P[3:2]  looks at row 7 'Value': pebble, so P2 = 1
+   803   Ant 2   Calculate S0      puts the pebble in row 11 'Read ready'
+   803           Calculate S0      row 11 is read ready: S0 = 0
+   803   Ant 3   Calculate P[3:2]  puts the pebble in row 14 'P'
+   803   Ant 4   Calculate P[3:2]  takes a pebble from the pile (183 left)
+   803           Output S0         S0 is known; copy it to output bit 0
+   803   Ant 2   Calculate C2      takes job 113: reserve a memory row for C2
+   803   Ant 3   Calculate P[2:0]  takes job 114: reserve a memory row for P[2:0]
+   805   Ant 5   Calculate G[2:0]  finds row 15 unreserved
+   807   Ant 6   Calculate P[3:2]  puts the pebble in row 14 '3'
+   807   Ant 6   Calculate C1      takes job 115: operate the AND/OR gate for C1
+   822   Ant 3   Calculate P[2:0]  takes a pebble from the pile (182 left)
+   825   Ant 1   Calculate P[3:2]  takes a pebble from the pile (181 left)
+   826   Ant 5   Calculate G[2:0]  puts the pebble in row 15 'Reserved'
+   826   Ant 5   Output S0         takes job 116: copy S0 to output bit 0
+   827   Ant 4   Calculate P[3:2]  puts the pebble in row 14 '2'
+   827   Ant 4   Calculate G[2:0]  takes job 117: place pebble in row 15 'G'
+   829   Ant 2   Calculate C2      takes a pebble from the pile (180 left)
+   830   Ant 6   Calculate C1      takes a pebble from the pile (179 left)
+   833   Ant 5   Output S0         looks at row 11 'Value': empty, so S0 = 0
+   833           Output S0         output bit 0 shows 0
+   833   Ant 5   Calculate G[2:0]  takes job 118: place pebble in row 15 '2'
+   840   Ant 1   Calculate P[3:2]  puts the pebble in AND gate input 2
+   840   Ant 1   Calculate G[2:0]  takes job 119: place pebble in row 15 '0'
+   844   Ant 3   Calculate P[2:0]  finds row 16 unreserved
+   846   Ant 6   Calculate C1      tries the AND/OR gate loaded with 1, 0, 0: gets through, so 1
+   851   Ant 2   Calculate C2      finds row 16 unreserved
+   851   Ant 4   Calculate G[2:0]  takes a pebble from the pile (178 left)
+   855   Ant 1   Calculate G[2:0]  takes a pebble from the pile (177 left)
+   857   Ant 5   Calculate G[2:0]  takes a pebble from the pile (176 left)
+   866   Ant 3   Calculate P[2:0]  puts the pebble in row 16 'Reserved'
+   866   Ant 3   Calculate P[3:2]  takes job 120: operate the AND gate for P[3:2]
+   867   Ant 6   Calculate C1      puts the pebble in row 10 'Value'
+   867   Ant 6   Calculate C1      takes job 121: clear AND/OR gate input 1
+   872   Ant 4   Calculate G[2:0]  puts the pebble in row 15 'G'
+   872   Ant 4   Calculate P[2:0]  takes job 122: place pebble in row 16 'P'
+   873   Ant 2   Calculate C2      sees row 16 was just reserved by another ant and looks again
+   874   Ant 2   Calculate C2      finds row 17 unreserved
+   877   Ant 2   Calculate C2      puts the pebble in row 17 'Reserved'
+   877   Ant 2   Calculate P[2:0]  takes job 123: place pebble in row 16 '2'
+   881   Ant 1   Calculate G[2:0]  puts the pebble in row 15 '0'
+   881   Ant 1   Calculate P[2:0]  takes job 124: place pebble in row 16 '0'
+   882   Ant 5   Calculate G[2:0]  puts the pebble in row 15 '2'
+   882   Ant 5   Calculate C1      takes job 125: place pebble in row 10 'Read ready'
+   888   Ant 6   Calculate C1      lifts the pebble out of AND/OR gate input 1
+   893   Ant 4   Calculate P[2:0]  takes a pebble from the pile (175 left)
+   895   Ant 3   Calculate P[3:2]  takes a pebble from the pile (174 left)
+   900   Ant 6   Calculate C1      puts the pebble back on the pile (175 there)
+   900           Calculate C1      the AND/OR gate is empty again
+   900           Calculate G[3:2]  the AND/OR gate is free; load G3, P3, G2
+   900   Ant 6   Calculate C2      takes job 126: place pebble in row 17 'C'
+   902   Ant 6   Calculate C2      takes a pebble from the pile (174 left)
+   907   Ant 1   Calculate P[2:0]  takes a pebble from the pile (173 left)
+   907   Ant 2   Calculate P[2:0]  takes a pebble from the pile (172 left)
+   907   Ant 5   Calculate C1      takes a pebble from the pile (171 left)
+   913   Ant 3   Calculate P[3:2]  tries the AND gate loaded with 0, 1: blocked, so 0
+   915   Ant 4   Calculate P[2:0]  puts the pebble in row 16 'P'
+   915   Ant 4   Calculate C2      takes job 127: place pebble in row 17 '2'
+   926   Ant 6   Calculate C2      puts the pebble in row 17 'C'
+   926   Ant 6   Calculate G[3:2]  takes job 128: load G3 into AND/OR gate input 1
+   931   Ant 3   Calculate P[3:2]  puts the pebble back on the pile (172 there)
+   931   Ant 3   Calculate G[3:2]  takes job 129: load P3 into AND/OR gate input 2
+   932   Ant 5   Calculate C1      puts the pebble in row 10 'Read ready'
+   932           Calculate C1      row 10 is read ready: C1 = 1
+   932           Calculate S1      P1, C1 known; S1 = P1 XOR C1
+   932   Ant 5   Calculate G[3:2]  takes job 130: load G2 into AND/OR gate input 3
+   933   Ant 2   Calculate P[2:0]  puts the pebble in row 16 '2'
+   933   Ant 2   Calculate P[3:2]  takes job 131: clear AND gate input 2
+   934   Ant 1   Calculate P[2:0]  puts the pebble in row 16 '0'
+   934   Ant 1   Calculate P[3:2]  takes job 132: place pebble in row 14 'Read ready'
+   937   Ant 4   Calculate C2      takes a pebble from the pile (171 left)
+   937   Ant 5   Calculate G[3:2]  looks at row 8 'Value': empty, so G2 = 0
+   937   Ant 5   Calculate S1      takes job 133: reserve a memory row for S1
+   950   Ant 6   Calculate G[3:2]  looks at row 2 'Value': empty, so G3 = 0
+   952   Ant 3   Calculate G[3:2]  looks at row 1 'Value': empty, so P3 = 0
+   952   Ant 3   Calculate G[3:2]  takes job 134: operate the AND/OR gate for G[3:2]
+   959   Ant 5   Calculate S1      takes a pebble from the pile (170 left)
+   961   Ant 1   Calculate P[3:2]  takes a pebble from the pile (169 left)
+   964   Ant 2   Calculate P[3:2]  lifts the pebble out of AND gate input 2
+   964   Ant 4   Calculate C2      puts the pebble in row 17 '2'
+   973   Ant 3   Calculate G[3:2]  takes a pebble from the pile (168 left)
+   979   Ant 2   Calculate P[3:2]  puts the pebble back on the pile (169 there)
+   979           Calculate P[3:2]  the AND gate is empty again
+   979           Calculate P[2:0]  the AND gate is free; load P2, P[1:0]
+   979   Ant 2   Calculate P[2:0]  takes job 135: load P2 into AND gate input 1
+   979   Ant 4   Calculate P[2:0]  takes job 136: load P[1:0] into AND gate input 2
+   981   Ant 5   Calculate S1      finds row 18 unreserved
+   988   Ant 4   Calculate P[2:0]  looks at row 12 'Value': empty, so P[1:0] = 0
+   989   Ant 1   Calculate P[3:2]  puts the pebble in row 14 'Read ready'
+   989           Calculate P[3:2]  row 14 is read ready: P[3:2] = 0
+   989   Ant 3   Calculate G[3:2]  tries the AND/OR gate loaded with 0, 0, 0: blocked, so 0
+   989           Calculate G[3:2]  the AND/OR gate is empty again
+   989           Calculate P[3:0]  P[3:2], P[1:0] known; P[3:0] = P[3:2] AND P[1:0]
+   989           Calculate G[2:0]  the AND/OR gate is free; load G2, P2, G[1:0]
+   989   Ant 1   Calculate P[3:0]  takes job 137: reserve a memory row for P[3:0]
+   989   Ant 4   Calculate G[2:0]  takes job 138: load G2 into AND/OR gate input 1
+   989   Ant 6   Calculate G[2:0]  takes job 139: load P2 into AND/OR gate input 2
+   996   Ant 4   Calculate G[2:0]  looks at row 8 'Value': empty, so G2 = 0
+   996   Ant 4   Calculate G[2:0]  takes job 140: load G[1:0] into AND/OR gate input 3
+   997   Ant 6   Calculate G[2:0]  looks at row 7 'Value': pebble, so P2 = 1
+   999   Ant 4   Calculate G[2:0]  looks at row 9 'Value': pebble, so G[1:0] = 1
+  1001   Ant 2   Calculate P[2:0]  looks at row 7 'Value': pebble, so P2 = 1
+  1005   Ant 3   Calculate G[3:2]  puts the pebble back on the pile (170 there)
+  1005   Ant 3   Calculate G[3:2]  takes job 141: place pebble in row 13 'Read ready'
+  1006   Ant 5   Calculate S1      puts the pebble in row 18 'Reserved'
+  1006           Calculate S1      the XOR gate is free; load P1, C1
+  1006   Ant 5   Calculate S1      takes job 142: place pebble in row 18 'S'
+  1007   Ant 3   Calculate G[3:2]  takes a pebble from the pile (169 left)
+  1017   Ant 1   Calculate P[3:0]  takes a pebble from the pile (168 left)
+  1019   Ant 6   Calculate G[2:0]  takes a pebble from the pile (167 left)
+  1022   Ant 4   Calculate G[2:0]  takes a pebble from the pile (166 left)
+  1023   Ant 2   Calculate P[2:0]  takes a pebble from the pile (165 left)
+  1032   Ant 6   Calculate G[2:0]  puts the pebble in AND/OR gate input 2
+  1032   Ant 6   Calculate S1      takes job 143: place pebble in row 18 '1'
+  1034   Ant 3   Calculate G[3:2]  puts the pebble in row 13 'Read ready'
+  1034           Calculate G[3:2]  row 13 is read ready: G[3:2] = 0
+  1034           Calculate G[3:0]  G[3:2], P[3:2], G[1:0] known; G[3:0] = G[3:2] OR (P[3:2] AND G[1:0])
+  1034   Ant 3   Calculate S1      takes job 144: load P1 into XOR gate input 1
+  1036   Ant 4   Calculate G[2:0]  puts the pebble in AND/OR gate input 3
+  1036   Ant 4   Calculate S1      takes job 145: load C1 into XOR gate input 2
+  1037   Ant 5   Calculate S1      takes a pebble from the pile (164 left)
+  1038   Ant 2   Calculate P[2:0]  puts the pebble in AND gate input 1
+  1038   Ant 2   Calculate G[3:0]  takes job 146: reserve a memory row for G[3:0]
+  1039   Ant 1   Calculate P[3:0]  finds row 19 unreserved
+  1045   Ant 6   Calculate S1      takes a pebble from the pile (163 left)
+  1050   Ant 3   Calculate S1      looks at row 3 'Value': pebble, so P1 = 1
+  1053   Ant 2   Calculate G[3:0]  takes a pebble from the pile (162 left)
+  1056   Ant 4   Calculate S1      looks at row 10 'Value': pebble, so C1 = 1
+  1063   Ant 5   Calculate S1      puts the pebble in row 18 'S'
+  1063   Ant 5   Calculate G[2:0]  takes job 147: operate the AND/OR gate for G[2:0]
+  1066   Ant 1   Calculate P[3:0]  puts the pebble in row 19 'Reserved'
+  1066   Ant 1   Calculate P[2:0]  takes job 148: operate the AND gate for P[2:0]
+  1071   Ant 3   Calculate S1      takes a pebble from the pile (161 left)
+  1074   Ant 6   Calculate S1      puts the pebble in row 18 '1'
+  1074   Ant 6   Calculate P[3:0]  takes job 149: place pebble in row 19 'P'
+  1075   Ant 2   Calculate G[3:0]  finds row 20 unreserved
+  1079   Ant 4   Calculate S1      takes a pebble from the pile (160 left)
+  1089   Ant 3   Calculate S1      puts the pebble in XOR gate input 1
+  1089   Ant 5   Calculate G[2:0]  takes a pebble from the pile (159 left)
+  1089   Ant 3   Calculate P[3:0]  takes job 150: place pebble in row 19 '3'
+  1097   Ant 4   Calculate S1      puts the pebble in XOR gate input 2
+  1097   Ant 4   Calculate P[3:0]  takes job 151: place pebble in row 19 '0'
+  1098   Ant 1   Calculate P[2:0]  takes a pebble from the pile (158 left)
+  1103   Ant 2   Calculate G[3:0]  puts the pebble in row 20 'Reserved'
+  1103   Ant 6   Calculate P[3:0]  takes a pebble from the pile (157 left)
+  1103   Ant 2   Calculate S1      takes job 152: operate the XOR gate for S1
+  1105   Ant 5   Calculate G[2:0]  tries the AND/OR gate loaded with 0, 1, 1: gets through, so 1
+  1107   Ant 3   Calculate P[3:0]  takes a pebble from the pile (156 left)
+  1115   Ant 4   Calculate P[3:0]  takes a pebble from the pile (155 left)
+  1116   Ant 1   Calculate P[2:0]  tries the AND gate loaded with 1, 0: blocked, so 0
+  1129   Ant 6   Calculate P[3:0]  puts the pebble in row 19 'P'
+  1129   Ant 6   Calculate G[3:0]  takes job 153: place pebble in row 20 'G'
+  1132   Ant 5   Calculate G[2:0]  puts the pebble in row 15 'Value'
+  1132   Ant 5   Calculate G[3:0]  takes job 154: place pebble in row 20 '3'
+  1134   Ant 1   Calculate P[2:0]  puts the pebble back on the pile (156 there)
+  1134   Ant 1   Calculate G[3:0]  takes job 155: place pebble in row 20 '0'
+  1135   Ant 3   Calculate P[3:0]  puts the pebble in row 19 '3'
+  1135   Ant 3   Calculate G[2:0]  takes job 156: clear AND/OR gate input 2
+  1136   Ant 1   Calculate G[3:0]  takes a pebble from the pile (155 left)
+  1136   Ant 2   Calculate S1      takes a pebble from the pile (154 left)
+  1146   Ant 4   Calculate P[3:0]  puts the pebble in row 19 '0'
+  1146   Ant 4   Calculate G[2:0]  takes job 157: clear AND/OR gate input 3
+  1155   Ant 6   Calculate G[3:0]  takes a pebble from the pile (153 left)
+  1157   Ant 2   Calculate S1      tries the XOR gate loaded with 1, 1: blocked, so 0
+  1159   Ant 5   Calculate G[3:0]  takes a pebble from the pile (152 left)
+  1166   Ant 3   Calculate G[2:0]  lifts the pebble out of AND/OR gate input 2
+  1168   Ant 1   Calculate G[3:0]  puts the pebble in row 20 '0'
+  1168   Ant 1   Calculate P[2:0]  takes job 158: clear AND gate input 1
+  1177   Ant 4   Calculate G[2:0]  lifts the pebble out of AND/OR gate input 3
+  1178   Ant 2   Calculate S1      puts the pebble back on the pile (153 there)
+  1178   Ant 2   Calculate G[2:0]  takes job 159: place pebble in row 15 'Read ready'
+  1179   Ant 3   Calculate G[2:0]  puts the pebble back on the pile (154 there)
+  1179   Ant 3   Calculate P[2:0]  takes job 160: place pebble in row 16 'Read ready'
+  1180   Ant 2   Calculate G[2:0]  takes a pebble from the pile (153 left)
+  1181   Ant 3   Calculate P[2:0]  takes a pebble from the pile (152 left)
+  1182   Ant 6   Calculate G[3:0]  puts the pebble in row 20 'G'
+  1182   Ant 6   Calculate S1      takes job 161: clear XOR gate input 1
+  1189   Ant 5   Calculate G[3:0]  puts the pebble in row 20 '3'
+  1189   Ant 5   Calculate S1      takes job 162: clear XOR gate input 2
+  1191   Ant 4   Calculate G[2:0]  puts the pebble back on the pile (153 there)
+  1191           Calculate G[2:0]  the AND/OR gate is empty again
+  1191           Calculate C2      the AND/OR gate is free; load G[1:0], P[1:0], C0
+  1191   Ant 4   Calculate S1      takes job 163: place pebble in row 18 'Read ready'
+  1193   Ant 4   Calculate S1      takes a pebble from the pile (152 left)
+  1205   Ant 1   Calculate P[2:0]  lifts the pebble out of AND gate input 1
+  1209   Ant 2   Calculate G[2:0]  puts the pebble in row 15 'Read ready'
+  1209           Calculate G[2:0]  row 15 is read ready: G[2:0] = 1
+  1209   Ant 2   Calculate C2      takes job 164: load G[1:0] into AND/OR gate input 1
+  1211   Ant 3   Calculate P[2:0]  puts the pebble in row 16 'Read ready'
+  1211           Calculate P[2:0]  row 16 is read ready: P[2:0] = 0
+  1211           Calculate C3      G[2:0], P[2:0], C0 known; C3 = G[2:0] OR (P[2:0] AND C0)
+  1211   Ant 3   Calculate C2      takes job 165: load P[1:0] into AND/OR gate input 2
+  1219   Ant 2   Calculate C2      looks at row 9 'Value': pebble, so G[1:0] = 1
+  1219   Ant 3   Calculate C2      looks at row 12 'Value': empty, so P[1:0] = 0
+  1219   Ant 3   Calculate C2      takes job 166: load C0 into AND/OR gate input 3
+  1220   Ant 1   Calculate P[2:0]  puts the pebble back on the pile (153 there)
+  1220           Calculate P[2:0]  the AND gate is empty again
+  1220           Calculate P[3:0]  the AND gate is free; load P[3:2], P[1:0]
+  1220   Ant 1   Calculate C3      takes job 167: reserve a memory row for C3
+  1222   Ant 1   Calculate C3      takes a pebble from the pile (152 left)
+  1222   Ant 6   Calculate S1      lifts the pebble out of XOR gate input 1
+  1225   Ant 4   Calculate S1      puts the pebble in row 18 'Read ready'
+  1225           Calculate S1      row 18 is read ready: S1 = 0
+  1225           Output S1         S1 is known; copy it to output bit 1
+  1225   Ant 4   Calculate P[3:0]  takes job 168: load P[3:2] into AND gate input 1
+  1229   Ant 5   Calculate S1      lifts the pebble out of XOR gate input 2
+  1233   Ant 4   Calculate P[3:0]  looks at row 14 'Value': empty, so P[3:2] = 0
+  1233   Ant 4   Calculate P[3:0]  takes job 169: load P[1:0] into AND gate input 2
+  1237   Ant 4   Calculate P[3:0]  looks at row 12 'Value': empty, so P[1:0] = 0
+  1237   Ant 4   Output S1         takes job 170: copy S1 to output bit 1
+  1240   Ant 6   Calculate S1      puts the pebble back on the pile (153 there)
+  1240   Ant 6   Calculate P[3:0]  takes job 171: operate the AND gate for P[3:0]
+  1242   Ant 2   Calculate C2      takes a pebble from the pile (152 left)
+  1242   Ant 6   Calculate P[3:0]  takes a pebble from the pile (151 left)
+  1244   Ant 1   Calculate C3      finds row 21 unreserved
+  1247   Ant 4   Output S1         looks at row 18 'Value': empty, so S1 = 0
+  1247           Output S1         output bit 1 shows 0
+  1247   Ant 5   Calculate S1      puts the pebble back on the pile (152 there)
+  1247           Calculate S1      the XOR gate is empty again
+  1253   Ant 3   Calculate C2      looks at input C0: empty, so C0 = 0
+  1254   Ant 2   Calculate C2      puts the pebble in AND/OR gate input 1
+  1254   Ant 2   Calculate C2      takes job 172: operate the AND/OR gate for C2
+  1260   Ant 6   Calculate P[3:0]  tries the AND gate loaded with 0, 0: blocked, so 0
+  1260           Calculate P[3:0]  the AND gate is empty again
+  1266   Ant 2   Calculate C2      takes a pebble from the pile (151 left)
+  1273   Ant 1   Calculate C3      puts the pebble in row 21 'Reserved'
+  1273   Ant 1   Calculate C3      takes job 173: place pebble in row 21 'C'
+  1273   Ant 3   Calculate C3      takes job 174: place pebble in row 21 '3'
+  1278   Ant 6   Calculate P[3:0]  puts the pebble back on the pile (152 there)
+  1278   Ant 4   Calculate P[3:0]  takes job 175: place pebble in row 19 'Read ready'
+  1282   Ant 2   Calculate C2      tries the AND/OR gate loaded with 1, 0, 0: gets through, so 1
+  1282   Ant 5   Calculate C2      takes job 176: clear AND/OR gate input 1
+  1290   Ant 3   Calculate C3      takes a pebble from the pile (151 left)
+  1294   Ant 5   Calculate C2      lifts the pebble out of AND/OR gate input 1
+  1306   Ant 5   Calculate C2      puts the pebble back on the pile (152 there)
+  1306           Calculate C2      the AND/OR gate is empty again
+  1306           Calculate G[3:0]  the AND/OR gate is free; load G[3:2], P[3:2], G[1:0]
+  1306   Ant 5   Calculate G[3:0]  takes job 177: load G[3:2] into AND/OR gate input 1
+  1306   Ant 6   Calculate G[3:0]  takes job 178: load P[3:2] into AND/OR gate input 2
+  1307   Ant 1   Calculate C3      takes a pebble from the pile (151 left)
+  1308   Ant 4   Calculate P[3:0]  takes a pebble from the pile (150 left)
+  1312   Ant 2   Calculate C2      puts the pebble in row 17 'Value'
+  1312   Ant 2   Calculate G[3:0]  takes job 179: load G[1:0] into AND/OR gate input 3
+  1321   Ant 3   Calculate C3      puts the pebble in row 21 '3'
+  1321   Ant 3   Calculate C2      takes job 180: place pebble in row 17 'Read ready'
+  1325   Ant 2   Calculate G[3:0]  looks at row 9 'Value': pebble, so G[1:0] = 1
+  1332   Ant 5   Calculate G[3:0]  looks at row 13 'Value': empty, so G[3:2] = 0
+  1332   Ant 6   Calculate G[3:0]  looks at row 14 'Value': empty, so P[3:2] = 0
+  1336   Ant 1   Calculate C3      puts the pebble in row 21 'C'
+  1341   Ant 4   Calculate P[3:0]  puts the pebble in row 19 'Read ready'
+  1341           Calculate P[3:0]  row 19 is read ready: P[3:0] = 0
+  1348   Ant 2   Calculate G[3:0]  takes a pebble from the pile (149 left)
+  1352   Ant 3   Calculate C2      takes a pebble from the pile (148 left)
+  1362   Ant 2   Calculate G[3:0]  puts the pebble in AND/OR gate input 3
+  1362   Ant 1   Calculate G[3:0]  takes job 181: operate the AND/OR gate for G[3:0]
+  1383   Ant 3   Calculate C2      puts the pebble in row 17 'Read ready'
+  1383           Calculate C2      row 17 is read ready: C2 = 1
+  1383           Calculate S2      P2, C2 known; S2 = P2 XOR C2
+  1383   Ant 2   Calculate S2      takes job 182: reserve a memory row for S2
+  1391   Ant 1   Calculate G[3:0]  takes a pebble from the pile (147 left)
+  1397   Ant 2   Calculate S2      takes a pebble from the pile (146 left)
+  1407   Ant 1   Calculate G[3:0]  tries the AND/OR gate loaded with 0, 0, 1: blocked, so 0
+  1407   Ant 3   Calculate G[3:0]  takes job 183: clear AND/OR gate input 3
+  1419   Ant 2   Calculate S2      finds row 22 unreserved
+  1423   Ant 1   Calculate G[3:0]  puts the pebble back on the pile (147 there)
+  1423   Ant 1   Calculate G[3:0]  takes job 184: place pebble in row 20 'Read ready'
+  1425   Ant 1   Calculate G[3:0]  takes a pebble from the pile (146 left)
+  1437   Ant 3   Calculate G[3:0]  lifts the pebble out of AND/OR gate input 3
+  1450   Ant 2   Calculate S2      puts the pebble in row 22 'Reserved'
+  1450           Calculate S2      the XOR gate is free; load P2, C2
+  1450   Ant 2   Calculate S2      takes job 185: place pebble in row 22 'S'
+  1450   Ant 4   Calculate S2      takes job 186: place pebble in row 22 '2'
+  1450   Ant 5   Calculate S2      takes job 187: load P2 into XOR gate input 1
+  1450   Ant 6   Calculate S2      takes job 188: load C2 into XOR gate input 2
+  1451   Ant 3   Calculate G[3:0]  puts the pebble back on the pile (147 there)
+  1451           Calculate G[3:0]  the AND/OR gate is empty again
+  1451           Calculate C3      the AND/OR gate is free; load G[2:0], P[2:0], C0
+  1451   Ant 3   Calculate C3      takes job 189: load G[2:0] into AND/OR gate input 1
+  1456   Ant 6   Calculate S2      looks at row 17 'Value': pebble, so C2 = 1
+  1459   Ant 1   Calculate G[3:0]  puts the pebble in row 20 'Read ready'
+  1459           Calculate G[3:0]  row 20 is read ready: G[3:0] = 0
+  1459           Calculate C4      G[3:0], P[3:0], C0 known; C4 = G[3:0] OR (P[3:0] AND C0)
+  1459   Ant 1   Calculate C3      takes job 190: load P[2:0] into AND/OR gate input 2
+  1460   Ant 5   Calculate S2      looks at row 7 'Value': pebble, so P2 = 1
+  1467   Ant 1   Calculate C3      looks at row 16 'Value': empty, so P[2:0] = 0
+  1467   Ant 1   Calculate C3      takes job 191: load C0 into AND/OR gate input 3
+  1478   Ant 3   Calculate C3      looks at row 15 'Value': pebble, so G[2:0] = 1
+  1482   Ant 5   Calculate S2      takes a pebble from the pile (146 left)
+  1483   Ant 4   Calculate S2      takes a pebble from the pile (145 left)
+  1485   Ant 2   Calculate S2      takes a pebble from the pile (144 left)
+  1485   Ant 6   Calculate S2      takes a pebble from the pile (143 left)
+  1500   Ant 5   Calculate S2      puts the pebble in XOR gate input 1
+  1500   Ant 5   Calculate C4      takes job 192: reserve a memory row for C4
+  1503   Ant 6   Calculate S2      puts the pebble in XOR gate input 2
+  1503   Ant 6   Calculate S2      takes job 193: operate the XOR gate for S2
+  1505   Ant 3   Calculate C3      takes a pebble from the pile (142 left)
+  1506   Ant 1   Calculate C3      looks at input C0: empty, so C0 = 0
+  1516   Ant 2   Calculate S2      puts the pebble in row 22 'S'
+  1516   Ant 4   Calculate S2      puts the pebble in row 22 '2'
+  1517   Ant 3   Calculate C3      puts the pebble in AND/OR gate input 1
+  1517   Ant 1   Calculate C3      takes job 194: operate the AND/OR gate for C3
+  1518   Ant 5   Calculate C4      takes a pebble from the pile (141 left)
+  1521   Ant 6   Calculate S2      takes a pebble from the pile (140 left)
+  1534   Ant 1   Calculate C3      takes a pebble from the pile (139 left)
+  1540   Ant 5   Calculate C4      finds row 23 unreserved
+  1542   Ant 6   Calculate S2      tries the XOR gate loaded with 1, 1: blocked, so 0
+  1542   Ant 2   Calculate S2      takes job 195: clear XOR gate input 1
+  1542   Ant 3   Calculate S2      takes job 196: clear XOR gate input 2
+  1550   Ant 1   Calculate C3      tries the AND/OR gate loaded with 1, 0, 0: gets through, so 1
+  1550   Ant 4   Calculate C3      takes job 197: clear AND/OR gate input 1
+  1552   Ant 3   Calculate S2      lifts the pebble out of XOR gate input 2
+  1563   Ant 6   Calculate S2      puts the pebble back on the pile (140 there)
+  1563   Ant 6   Calculate S2      takes job 198: place pebble in row 22 'Read ready'
+  1565   Ant 6   Calculate S2      takes a pebble from the pile (139 left)
+  1570   Ant 3   Calculate S2      puts the pebble back on the pile (140 there)
+  1572   Ant 5   Calculate C4      puts the pebble in row 23 'Reserved'
+  1572   Ant 3   Calculate C4      takes job 199: place pebble in row 23 'C'
+  1572   Ant 5   Calculate C4      takes job 200: place pebble in row 23 '4'
+  1574   Ant 3   Calculate C4      takes a pebble from the pile (139 left)
+  1585   Ant 1   Calculate C3      puts the pebble in row 21 'Value'
+  1585   Ant 2   Calculate S2      lifts the pebble out of XOR gate input 1
+  1585   Ant 4   Calculate C3      lifts the pebble out of AND/OR gate input 1
+  1585   Ant 1   Calculate C3      takes job 201: place pebble in row 21 'Read ready'
+  1597   Ant 4   Calculate C3      puts the pebble back on the pile (140 there)
+  1597           Calculate C3      the AND/OR gate is empty again
+  1597           Calculate C4      the AND/OR gate is free; load G[3:0], P[3:0], C0
+  1597   Ant 4   Calculate C4      takes job 202: load G[3:0] into AND/OR gate input 1
+  1601   Ant 6   Calculate S2      puts the pebble in row 22 'Read ready'
+  1601           Calculate S2      row 22 is read ready: S2 = 0
+  1601           Output S2         S2 is known; copy it to output bit 2
+  1601   Ant 6   Calculate C4      takes job 203: load P[3:0] into AND/OR gate input 2
+  1603   Ant 2   Calculate S2      puts the pebble back on the pile (141 there)
+  1603           Calculate S2      the XOR gate is empty again
+  1603   Ant 2   Calculate C4      takes job 204: load C0 into AND/OR gate input 3
+  1606   Ant 3   Calculate C4      puts the pebble in row 23 'C'
+  1606   Ant 3   Output S2         takes job 205: copy S2 to output bit 2
+  1607   Ant 6   Calculate C4      looks at row 19 'Value': empty, so P[3:0] = 0
+  1608   Ant 5   Calculate C4      takes a pebble from the pile (140 left)
+  1616   Ant 3   Output S2         looks at row 22 'Value': empty, so S2 = 0
+  1616           Output S2         output bit 2 shows 0
+  1618   Ant 1   Calculate C3      takes a pebble from the pile (139 left)
+  1620   Ant 2   Calculate C4      looks at input C0: empty, so C0 = 0
+  1629   Ant 4   Calculate C4      looks at row 20 'Value': empty, so G[3:0] = 0
+  1629   Ant 2   Calculate C4      takes job 206: operate the AND/OR gate for C4
+  1641   Ant 5   Calculate C4      puts the pebble in row 23 '4'
+  1646   Ant 2   Calculate C4      takes a pebble from the pile (138 left)
+  1653   Ant 1   Calculate C3      puts the pebble in row 21 'Read ready'
+  1653           Calculate C3      row 21 is read ready: C3 = 1
+  1653           Calculate S3      P3, C3 known; S3 = P3 XOR C3
+  1653   Ant 1   Calculate S3      takes job 207: reserve a memory row for S3
+  1662   Ant 2   Calculate C4      tries the AND/OR gate loaded with 0, 0, 0: blocked, so 0
+  1662           Calculate C4      the AND/OR gate is empty again
+  1678   Ant 2   Calculate C4      puts the pebble back on the pile (139 there)
+  1678   Ant 2   Calculate C4      takes job 208: place pebble in row 23 'Read ready'
+  1680   Ant 2   Calculate C4      takes a pebble from the pile (138 left)
+  1688   Ant 1   Calculate S3      takes a pebble from the pile (137 left)
+  1710   Ant 1   Calculate S3      finds row 24 unreserved
+  1717   Ant 2   Calculate C4      puts the pebble in row 23 'Read ready'
+  1717           Calculate C4      row 23 is read ready: C4 = 0
+  1717           Output C4         C4 is known; copy it to output bit 4
+  1717   Ant 2   Output C4         takes job 209: copy C4 to output bit 4
+  1721   Ant 2   Output C4         looks at row 23 'Value': empty, so C4 = 0
+  1721           Output C4         output bit 4 shows 0
+  1744   Ant 1   Calculate S3      puts the pebble in row 24 'Reserved'
+  1744           Calculate S3      the XOR gate is free; load P3, C3
+  1744   Ant 1   Calculate S3      takes job 210: place pebble in row 24 'S'
+  1744   Ant 2   Calculate S3      takes job 211: place pebble in row 24 '3'
+  1744   Ant 3   Calculate S3      takes job 212: load P3 into XOR gate input 1
+  1744   Ant 4   Calculate S3      takes job 213: load C3 into XOR gate input 2
+  1747   Ant 4   Calculate S3      looks at row 21 'Value': pebble, so C3 = 1
+  1775   Ant 3   Calculate S3      looks at row 1 'Value': empty, so P3 = 0
+  1780   Ant 2   Calculate S3      takes a pebble from the pile (136 left)
+  1780   Ant 4   Calculate S3      takes a pebble from the pile (135 left)
+  1782   Ant 1   Calculate S3      takes a pebble from the pile (134 left)
+  1798   Ant 4   Calculate S3      puts the pebble in XOR gate input 2
+  1798   Ant 3   Calculate S3      takes job 214: operate the XOR gate for S3
+  1815   Ant 2   Calculate S3      puts the pebble in row 24 '3'
+  1816   Ant 1   Calculate S3      puts the pebble in row 24 'S'
+  1819   Ant 3   Calculate S3      takes a pebble from the pile (133 left)
+  1840   Ant 3   Calculate S3      tries the XOR gate loaded with 0, 1: gets through, so 1
+  1840   Ant 1   Calculate S3      takes job 215: clear XOR gate input 2
+  1885   Ant 1   Calculate S3      lifts the pebble out of XOR gate input 2
+  1887   Ant 3   Calculate S3      puts the pebble in row 24 'Value'
+  1887   Ant 2   Calculate S3      takes job 216: place pebble in row 24 'Read ready'
+  1903   Ant 1   Calculate S3      puts the pebble back on the pile (134 there)
+  1903           Calculate S3      the XOR gate is empty again
+  1922   Ant 2   Calculate S3      takes a pebble from the pile (133 left)
+  1960   Ant 2   Calculate S3      puts the pebble in row 24 'Read ready'
+  1960           Calculate S3      row 24 is read ready: S3 = 1
+  1960           Output S3         S3 is known; copy it to output bit 3
+  1960   Ant 1   Output S3         takes job 217: copy S3 to output bit 3
+  1997   Ant 1   Output S3         looks at row 24 'Value': pebble, so S3 = 1
+  2034   Ant 1   Output S3         takes a pebble from the pile (132 left)
+  2042   Ant 1   Output S3         puts the pebble in output bit 3
+  2042           Output S3         output bit 3 shows 1
+  2042                             all ants idle; the output cells show 01000, so the answer is 8
